@@ -1,0 +1,304 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #0c0a08;
+  --color-basalt: #14110e;
+  --color-torch: #e69138;
+  --color-teal-pulse: #19c4b0;
+  --color-abyss-violet: #8a5cf6;
+  --color-bone: #f5f2ed;
+}
+
+@layer base {
+  html {
+    background-color: #0c0a08;
+    color: #f5f2ed;
+    font-family: var(--font-sans);
+    scroll-behavior: auto;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #0c0a08;
+    color: #f5f2ed;
+    overflow-x: clip;
+    position: relative;
+  }
+
+  :focus-visible {
+    outline: 1px solid #e69138;
+    outline-offset: 3px;
+  }
+}
+
+/* === HACKER COORDINATE GRID & CAVERN ATMOSPHERE === */
+.cavern-grid-layer {
+  background-image:
+    radial-gradient(circle at 0 0, rgba(230, 145, 56, 0.24) 1px, transparent 1.2px),
+    linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+  background-size: 96px 96px, 96px 96px, 96px 96px;
+}
+
+.cavern-subgrid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.cavern-vignette {
+  background: radial-gradient(
+    ellipse 85% 75% at 50% 45%,
+    transparent 35%,
+    rgba(12, 10, 8, 0.58) 78%,
+    rgba(8, 6, 5, 0.92) 100%
+  );
+}
+
+.rock-grain-overlay {
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.08) 0.65px, transparent 0.65px),
+    radial-gradient(rgba(230, 145, 56, 0.06) 0.65px, transparent 0.65px);
+  background-position: 0 0, 3px 3px;
+  background-size: 6px 6px;
+}
+
+/* === SHADER-GRADIENT INSPIRED ATMOSPHERIC MESH LIGHTING === */
+@keyframes meshDriftWarm {
+  0%,
+  100% {
+    transform: translate3d(-4%, -2%, 0) scale(1);
+    opacity: 0.42;
+  }
+  50% {
+    transform: translate3d(5%, 4%, 0) scale(1.08);
+    opacity: 0.56;
+  }
+}
+
+@keyframes meshDriftCool {
+  0%,
+  100% {
+    transform: translate3d(4%, 3%, 0) scale(1.04);
+    opacity: 0.34;
+  }
+  50% {
+    transform: translate3d(-5%, -4%, 0) scale(0.96);
+    opacity: 0.48;
+  }
+}
+
+@keyframes meshDriftViolet {
+  0%,
+  100% {
+    transform: translate3d(0%, 2%, 0) scale(1);
+    opacity: 0.24;
+  }
+  50% {
+    transform: translate3d(-3%, -3%, 0) scale(1.1);
+    opacity: 0.36;
+  }
+}
+
+.hero-mesh-amber {
+  animation: meshDriftWarm 14s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.hero-mesh-teal {
+  animation: meshDriftCool 18s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.hero-mesh-violet {
+  animation: meshDriftViolet 22s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* === LIQUID GLASS RESTRAINED SURFACE + HOVER SHINE === */
+.liquid-glass {
+  background: rgba(255, 255, 255, 0.065);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  position: relative;
+  overflow: hidden;
+}
+
+.liquid-glass-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-110%) skewX(-18deg);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.16) 50%,
+    transparent 100%
+  );
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.liquid-glass-shine:hover::after {
+  transform: translateX(120%) skewX(-18deg);
+}
+
+/* === EDITORIAL NAV LINK UNDERLINE === */
+.nav-link-underline {
+  position: relative;
+}
+
+.nav-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, #19c4b0, #e69138);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-link-underline:hover::after,
+.nav-link-underline:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* === MARQUEE TRACK === */
+@keyframes marqueeScrollLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marqueeScrollRight {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.marquee-track-forward {
+  display: flex;
+  width: max-content;
+  animation: marqueeScrollLeft 34s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track-reverse {
+  display: flex;
+  width: max-content;
+  animation: marqueeScrollRight 44s linear infinite;
+  will-change: transform;
+}
+
+/* === CHAPTER MEDIA INTERACTION === */
+.chapter-media-img {
+  filter: grayscale(20%) contrast(1.04);
+  transition:
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.chapter-media-frame:hover .chapter-media-img {
+  transform: scale(1.05);
+  filter: grayscale(0%) contrast(1.08);
+}
+
+/* === CUSTOM RANGE SLIDERS FOR LAB === */
+input[type="range"].lab-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(255, 255, 255, 0.12);
+  height: 2px;
+  width: 100%;
+  cursor: pointer;
+}
+
+input[type="range"].lab-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  background: #e69138;
+  border: 1px solid #f5f2ed;
+  border-radius: 1px;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+input[type="range"].lab-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  background: #19c4b0;
+}
+
+input[type="range"].lab-slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  background: #e69138;
+  border: 1px solid #f5f2ed;
+  border-radius: 1px;
+}
+
+/* === ART PLATE SUBTLE AMBIENT MOTION === */
+@keyframes slowFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes slowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.plate-spin-slow {
+  animation: slowSpin 48s linear infinite;
+  transform-origin: center;
+}
+
+.plate-spin-reverse {
+  animation: slowSpin 64s linear infinite reverse;
+  transform-origin: center;
+}
+
+.plate-float {
+  animation: slowFloat 9s ease-in-out infinite;
+}
+
+/* === REDUCED MOTION COMPLIANCE === */
+@media (prefers-reduced-motion: reduce) {
+  .hero-mesh-amber,
+  .hero-mesh-teal,
+  .hero-mesh-violet,
+  .marquee-track-forward,
+  .marquee-track-reverse,
+  .plate-spin-slow,
+  .plate-spin-reverse,
+  .plate-float {
+    animation: none !important;
+  }
+
+  .chapter-media-img {
+    transition: none !important;
+  }
+}

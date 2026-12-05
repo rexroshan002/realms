@@ -1,0 +1,6 @@
+{
+  "name": "REALMS® — Immersive Digital Realms",
+  "description": "Twenty dimensions of generative art. One descent into the unknown — an interactive editorial exhibition and generative laboratory.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
