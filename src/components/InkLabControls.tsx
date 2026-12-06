@@ -23,6 +23,7 @@ import {
   getChemicalEncyclopedia,
   getCommonName,
 } from '../lab/modules/chemicalGuide';
+import { formatChemicalFormula } from '../lab/modules/chemistryReference';
 import {
   INK_PRESETS,
   type InkCellProbe,
@@ -38,6 +39,7 @@ interface InkLabControlsProps {
   onChange: React.Dispatch<React.SetStateAction<InkSettings>>;
   onTriggerPreset: (preset: InkPresetId) => void;
   onTriggerReactionPair: (chemAId: string, chemBId: string) => void;
+  onOpenChemicalIndex?: () => void;
   probe: InkCellProbe | null;
   reactionLog: readonly ReactionLogItem[];
   isFullscreen: boolean;
@@ -68,18 +70,20 @@ const LabRange: React.FC<LabRangeProps> = ({
 }) => {
   const accentClass =
     accent === 'teal'
-      ? 'text-[#19c4b0]'
+      ? 'text-[#0051c3]'
       : accent === 'light'
-        ? 'text-white/90'
-        : 'text-[#e69138]';
+        ? 'text-[#0b1220]'
+        : 'text-[#b84e05]';
 
   return (
     <div>
-      <div className="flex items-center justify-between font-mono text-[10px] tracking-[0.16em]">
-        <label htmlFor={id} className="text-white/65">
+      <div className="flex items-center justify-between gap-2 text-xs">
+        <label htmlFor={id} className="font-medium text-slate-700">
           {label}
         </label>
-        <span className={`${accentClass} tabular-nums`}>{valueLabel}</span>
+        <span className={`font-mono text-xs font-semibold tabular-nums ${accentClass}`}>
+          {valueLabel}
+        </span>
       </div>
       <input
         id={id}
@@ -89,7 +93,7 @@ const LabRange: React.FC<LabRangeProps> = ({
         step={step}
         value={value}
         onChange={(e) => onChange(parseFloat(e.target.value))}
-        className="lab-slider mt-1.5"
+        className="lab-slider mt-2"
       />
     </div>
   );
@@ -120,6 +124,7 @@ export const InkLabControls: React.FC<InkLabControlsProps> = ({
   onChange,
   onTriggerPreset,
   onTriggerReactionPair,
+  onOpenChemicalIndex,
   probe,
   reactionLog,
   isFullscreen,
@@ -157,12 +162,12 @@ export const InkLabControls: React.FC<InkLabControlsProps> = ({
 
   const hazardTone =
     selectedGuide.hazardLevel === 'EXTREME' || selectedGuide.hazardLevel === 'EXPLOSIVE'
-      ? 'border-[#f43f5e]/60 text-[#fb7185]'
+      ? 'border-rose-200 bg-rose-50 text-rose-800'
       : selectedGuide.hazardLevel === 'CORROSIVE' || selectedGuide.hazardLevel === 'FLAMMABLE'
-        ? 'border-[#e69138]/60 text-[#e69138]'
+        ? 'border-orange-200 bg-orange-50 text-orange-800'
         : selectedGuide.hazardLevel === 'CRYOGENIC'
-          ? 'border-[#22d3ee]/60 text-[#22d3ee]'
-          : 'border-[#19c4b0]/50 text-[#19c4b0]';
+          ? 'border-sky-200 bg-sky-50 text-sky-800'
+          : 'border-emerald-200 bg-emerald-50 text-emerald-800';
 
   return (
     <div className="relative">
@@ -174,45 +179,50 @@ export const InkLabControls: React.FC<InkLabControlsProps> = ({
             : 'flex flex-col gap-4'
         }
       >
-        {/* PANEL 01: 218-CHEMICAL CATALOG BROWSER (COMMON NAMES + GUIDE DRAWER) */}
-        <div className="flex flex-col border border-white/15 bg-[#100d0a] p-4">
-          <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-2.5 font-mono text-[10px] tracking-[0.18em] text-white/55">
-            <span>01. CHEMICAL LIBRARY</span>
-            <span data-testid="chemical-count-label" className="text-[#e69138] tabular-nums">
-              {visibleChemicals.length} / {CHEMICAL_COUNT} SUBSTANCES
+        {/* PANEL 01: 218-CHEMICAL CATALOG BROWSER (COMMON NAMES + GUIDE + INDEX) */}
+        <div className="flex flex-col rounded-xl border border-slate-200 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+          <div className="flex items-center justify-between gap-2 border-b border-slate-200 pb-2.5">
+            <h3 className="font-display text-sm font-bold text-[#0b1220]">
+              Chemical Library
+            </h3>
+            <span
+              data-testid="chemical-count-label"
+              className="font-mono text-xs font-semibold text-[#b84e05] tabular-nums"
+            >
+              {visibleChemicals.length} / {CHEMICAL_COUNT}
             </span>
           </div>
 
           {/* Search Field */}
           <div className="relative mt-3">
             <Search
-              className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-white/40"
+              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
               aria-hidden="true"
             />
             <input
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search common name or formula (Bleach, Vinegar, H2SO4)..."
+              placeholder="Search name or formula (Bleach, Vinegar, H2SO4)..."
               aria-label="Search chemical catalog"
               data-testid="chemical-search-input"
-              className="w-full border border-white/15 bg-[#0a0806] py-1.5 pl-8 pr-8 font-mono text-[11px] text-[#f5f2ed] placeholder:text-white/35 focus:border-[#19c4b0] focus:outline-none"
+              className="min-h-[40px] w-full rounded-lg border border-slate-300 bg-white py-2 pl-9 pr-8 text-xs text-[#0b1220] placeholder:text-slate-400 focus:border-[#0051c3]"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
                 aria-label="Clear chemical search"
-                className="absolute right-2 top-1/2 -translate-y-1/2 text-white/45 hover:text-white"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#0b1220]"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
             )}
           </div>
 
-          {/* 12 Scientific Category Tabs */}
+          {/* 12 Scientific Category Filters */}
           <div
-            className="mt-2.5 flex flex-wrap gap-1"
+            className="mt-2.5 flex flex-wrap gap-1.5"
             role="tablist"
             aria-label="Chemical families"
           >
@@ -221,13 +231,13 @@ export const InkLabControls: React.FC<InkLabControlsProps> = ({
               role="tab"
               aria-selected={activeCategory === 'all'}
               onClick={() => setActiveCategory('all')}
-              className={`border px-2 py-1 font-mono text-[9px] tracking-[0.14em] transition-colors whitespace-nowrap ${
+              className={`cf-tap rounded-md border px-2.5 py-1 text-[11px] font-semibold transition-colors whitespace-nowrap ${
                 activeCategory === 'all'
-                  ? 'border-[#e69138] bg-[#e69138]/15 text-white'
-                  : 'border-white/12 text-white/60 hover:border-white/30 hover:text-white'
+                  ? 'border-[#d45d07] bg-orange-50 text-[#9a3412]'
+                  : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50 hover:text-[#0b1220]'
               }`}
             >
-              ALL ({CHEMICAL_COUNT})
+              All ({CHEMICAL_COUNT})
             </button>
             {CHEMICAL_CATEGORIES.map((cat) => {
               const active = activeCategory === cat.id;
@@ -239,10 +249,10 @@ export const InkLabControls: React.FC<InkLabControlsProps> = ({
                   data-testid={`chem-cat-${cat.id}`}
                   aria-selected={active}
                   onClick={() => setActiveCategory(cat.id)}
-                  className={`border px-2 py-1 font-mono text-[9px] tracking-[0.14em] transition-colors whitespace-nowrap ${
+                  className={`cf-tap rounded-md border px-2.5 py-1 text-[11px] font-medium transition-colors whitespace-nowrap ${
                     active
-                      ? 'border-[#19c4b0] bg-[#19c4b0]/15 text-white'
-                      : 'border-white/12 text-white/60 hover:border-white/30 hover:text-white'
+                      ? 'border-[#0051c3] bg-blue-50 font-semibold text-[#0051c3]'
+                      : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50 hover:text-[#0b1220]'
                   }`}
                 >
                   {cat.short}
@@ -252,15 +262,15 @@ export const InkLabControls: React.FC<InkLabControlsProps> = ({
           </div>
 
           {/* Active Selected Chemical Strip with Common Name + Info Drawer Toggle + Wiki Link */}
-          <div className="mt-3 border-y border-white/10 py-2.5">
-            <div className="flex items-center justify-between gap-2">
+          <div className="mt-3 rounded-xl border border-slate-200 bg-slate-50/80 p-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex min-w-0 items-center gap-2">
                 <span
-                  className="h-3 w-3 shrink-0 border border-white/30"
+                  className="h-3.5 w-3.5 shrink-0 rounded-full border border-slate-300"
                   style={{ backgroundColor: selectedChem.swatch }}
                   aria-hidden="true"
                 />
-                <span className="truncate font-mono text-xs font-medium text-[#f5f2ed]">
+                <span className="truncate font-display text-sm font-bold text-[#0b1220]">
                   {selectedGuide.commonName}
                 </span>
               </div>
@@ -268,15 +278,17 @@ export const InkLabControls: React.FC<InkLabControlsProps> = ({
                 <button
                   type="button"
                   data-testid="open-chem-guide-btn"
-                  onClick={() => setGuideOpen((v) => !v)}
-                  className={`inline-flex items-center gap-1 border px-2 py-0.5 font-mono text-[9px] tracking-[0.14em] transition-colors ${
-                    guideOpen
-                      ? 'border-[#19c4b0] bg-[#19c4b0]/18 text-white'
-                      : 'border-white/20 text-white/80 hover:border-[#19c4b0] hover:text-white'
-                  }`}
+                  onClick={() => {
+                    if (onOpenChemicalIndex) {
+                      onOpenChemicalIndex();
+                    } else {
+                      setGuideOpen((v) => !v);
+                    }
+                  }}
+                  className="cf-btn-secondary inline-flex min-h-[32px] items-center gap-1.5 rounded-lg px-2.5 py-1 text-[11px] font-semibold"
                 >
-                  <BookOpen className="h-3 w-3" />
-                  <span>{guideOpen ? 'CLOSE GUIDE' : 'WHAT IS THIS?'}</span>
+                  <BookOpen className="h-3.5 w-3.5 text-[#d45d07]" />
+                  <span>Chemical Index</span>
                 </button>
                 <a
                   href={selectedGuide.wikiUrl}
@@ -284,74 +296,86 @@ export const InkLabControls: React.FC<InkLabControlsProps> = ({
                   rel="noopener noreferrer"
                   data-testid="chem-wiki-link"
                   title={`Open Wikipedia article for ${selectedGuide.commonName}`}
-                  className="inline-flex items-center gap-1 border border-white/15 px-1.5 py-0.5 font-mono text-[9px] tracking-[0.12em] text-[#19c4b0] transition-colors hover:border-[#19c4b0] hover:bg-[#19c4b0]/12"
+                  className="inline-flex min-h-[32px] items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-[#0051c3] transition-colors hover:border-[#0051c3] hover:bg-blue-50"
                 >
-                  <span>WIKI</span>
-                  <ExternalLink className="h-2.5 w-2.5" />
+                  <span>Wiki</span>
+                  <ExternalLink className="h-3 w-3" />
                 </a>
               </div>
             </div>
-            <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[10px] text-white/55 tabular-nums">
-              <span className="text-white/75">{selectedGuide.scientificName}</span>
-              <span aria-hidden="true">·</span>
-              <span className="text-[#19c4b0]">{selectedChem.formula}</span>
-              <span aria-hidden="true">·</span>
-              <span>{selectedChem.density} g/cm³</span>
-              <span aria-hidden="true">·</span>
-              <span>pH {selectedChem.pH.toFixed(1)}</span>
+            <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-slate-600 tabular-nums">
+              <span className="font-medium text-slate-700">{selectedGuide.scientificName}</span>
+              <span aria-hidden="true" className="text-slate-300">
+                ·
+              </span>
+              <span className="font-mono font-semibold text-[#0051c3]">
+                {formatChemicalFormula(selectedChem.formula)}
+              </span>
+              <span aria-hidden="true" className="text-slate-300">
+                ·
+              </span>
+              <span className="font-mono">{selectedChem.density} g/cm³</span>
+              <span aria-hidden="true" className="text-slate-300">
+                ·
+              </span>
+              <span className="font-mono">pH {selectedChem.pH.toFixed(1)}</span>
+            </div>
+
+            {/* Quick Inline Toggle for 1-Click Reactions */}
+            <div className="mt-2 flex items-center justify-between border-t border-slate-200/80 pt-2">
+              <button
+                type="button"
+                onClick={() => setGuideOpen((v) => !v)}
+                className="text-xs font-semibold text-[#d45d07] hover:underline"
+              >
+                {guideOpen ? 'Hide quick reaction recipes' : 'Show quick reaction recipes'}
+              </button>
+              <span className={`rounded border px-1.5 py-0.5 font-mono text-[10px] font-semibold ${hazardTone}`}>
+                {selectedGuide.hazardLevel}
+              </span>
             </div>
 
             {/* Inline Slide-Down Chemical Encyclopedia & 1-Click Reaction Guide */}
             {guideOpen && (
               <div
                 data-testid="chemical-guide-drawer"
-                className="mt-2.5 border border-[#19c4b0]/35 bg-[#0a0806] p-3"
+                className="mt-2.5 rounded-lg border border-slate-200 bg-white p-3"
               >
-                <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-2">
-                  <span className="font-mono text-[10px] tracking-[0.16em] text-[#19c4b0]">
-                    CHEMICAL ENCYCLOPEDIA &amp; REACTIONS
-                  </span>
-                  <span className={`border px-1.5 py-0.5 font-mono text-[9px] tracking-[0.14em] ${hazardTone}`}>
-                    {selectedGuide.hazardLevel}
-                  </span>
-                </div>
-                <p className="mt-2 font-sans text-[11px] leading-relaxed text-white/80">
+                <p className="text-xs leading-relaxed text-slate-700">
                   {selectedGuide.behaviorSummary}
                 </p>
-                <p className="mt-1.5 font-sans text-[11px] leading-relaxed text-white/60">
-                  <strong className="font-mono text-[10px] tracking-[0.1em] text-white/80">
-                    REAL-WORLD USES:{' '}
-                  </strong>
+                <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                  <strong className="font-semibold text-[#0b1220]">Real-world uses: </strong>
                   {selectedGuide.everydayUses}
                 </p>
 
                 {selectedGuide.reactivePartners.length > 0 && (
-                  <div className="mt-2.5 border-t border-white/10 pt-2">
-                    <div className="font-mono text-[9px] tracking-[0.16em] text-[#e69138]">
-                      TRY MIXING IN BEAKER (1-CLICK LIVE REACTION):
+                  <div className="mt-3 border-t border-slate-200 pt-2.5">
+                    <div className="text-xs font-semibold text-[#0b1220]">
+                      1-Click Live Reactions
                     </div>
-                    <div className="mt-1.5 space-y-1.5">
+                    <div className="mt-2 space-y-1.5">
                       {selectedGuide.reactivePartners.map((partner) => (
                         <div
                           key={partner.partnerId}
-                          className="flex items-center justify-between gap-2 border border-white/10 bg-white/[0.02] px-2 py-1.5"
+                          className="flex items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2"
                         >
                           <div className="min-w-0">
-                            <div className="truncate font-mono text-[10px] text-white/90">
+                            <div className="truncate text-xs font-semibold text-[#0b1220]">
                               + {partner.partnerCommonName} — {partner.title}
                             </div>
-                            <div className="truncate font-mono text-[9px] text-white/50">
-                              {partner.equation}
+                            <div className="truncate font-mono text-[11px] text-slate-500">
+                              {formatChemicalFormula(partner.equation)}
                             </div>
                           </div>
                           <button
                             type="button"
                             data-testid={`mix-partner-${partner.partnerId}`}
                             onClick={() => onTriggerReactionPair(selectedChem.id, partner.partnerId)}
-                            className="inline-flex shrink-0 items-center gap-1 border border-[#e69138]/70 bg-[#e69138]/15 px-2 py-1 font-mono text-[9px] tracking-[0.12em] text-white transition-colors hover:bg-[#e69138]/30"
+                            className="cf-btn-primary inline-flex min-h-[32px] shrink-0 items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-semibold"
                           >
                             <FlaskConical className="h-3 w-3" />
-                            <span>MIX</span>
+                            <span>Mix</span>
                           </button>
                         </div>
                       ))}
@@ -362,12 +386,12 @@ export const InkLabControls: React.FC<InkLabControlsProps> = ({
             )}
           </div>
 
-          {/* Scrollable High-Density Chemical Selection Matrix (Common Names First!) */}
+          {/* Scrollable Chemical Selection Grid */}
           <div
-            className={`mt-2.5 grid gap-1 overflow-y-auto pr-1 ${
+            className={`mt-3 grid gap-1.5 overflow-y-auto pr-1 ${
               isFullscreen
-                ? 'max-h-[240px] grid-cols-2 sm:grid-cols-3 xl:grid-cols-4'
-                : 'max-h-[218px] grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3'
+                ? 'max-h-[250px] grid-cols-2 sm:grid-cols-3 xl:grid-cols-4'
+                : 'max-h-[224px] grid-cols-2'
             }`}
           >
             {visibleChemicals.map((chem) => {
@@ -386,15 +410,15 @@ export const InkLabControls: React.FC<InkLabControlsProps> = ({
                     }))
                   }
                   aria-pressed={active}
-                  title={`${common} (${chem.name} · ${chem.formula}) — ${chem.note}`}
-                  className={`flex items-center gap-1.5 border px-2 py-1.5 text-left font-mono text-[10px] transition-colors ${
+                  title={`${common} (${chem.name} · ${formatChemicalFormula(chem.formula)}) — ${chem.note}`}
+                  className={`cf-tap flex min-h-[36px] items-center gap-2 rounded-lg border px-2.5 py-1.5 text-left text-xs transition-colors ${
                     active
-                      ? 'border-[#e69138] bg-white/[0.11] text-white'
-                      : 'border-white/10 text-white/75 hover:border-white/30 hover:bg-white/[0.04] hover:text-white'
+                      ? 'border-[#d45d07] bg-orange-50 font-semibold text-[#9a3412]'
+                      : 'border-slate-200 bg-white font-medium text-slate-700 hover:border-slate-300 hover:bg-slate-50 hover:text-[#0b1220]'
                   }`}
                 >
                   <span
-                    className="h-2.5 w-2.5 shrink-0 border border-white/25"
+                    className="h-3 w-3 shrink-0 rounded-full border border-slate-300"
                     style={{ backgroundColor: chem.swatch }}
                     aria-hidden="true"
                   />
@@ -403,21 +427,25 @@ export const InkLabControls: React.FC<InkLabControlsProps> = ({
               );
             })}
             {visibleChemicals.length === 0 && (
-              <div className="col-span-full py-6 text-center font-mono text-[11px] text-white/45">
+              <div className="col-span-full py-6 text-center text-xs text-slate-500">
                 No chemicals match “{searchQuery}”.
               </div>
             )}
           </div>
         </div>
 
-        {/* PANEL 02: APPARATUS TOOLS, OPTICAL BENCH LIGHTING, EXPERIMENTS & LIVE REACTION FEED */}
+        {/* PANEL 02: APPARATUS TOOLS, VIEWING BENCH, PRESETS & REACTION FEED */}
         <div className="flex flex-col gap-4">
-          <div className="border border-white/15 bg-[#100d0a] p-4">
-            <div className="flex items-center justify-between border-b border-white/10 pb-2.5 font-mono text-[10px] tracking-[0.18em] text-white/55">
-              <span>02. APPARATUS TOOLS</span>
-              <span className="text-[#19c4b0]">{settings.toolMode.toUpperCase()}</span>
+          <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+            <div className="flex items-center justify-between border-b border-slate-200 pb-2.5">
+              <h3 className="font-display text-sm font-bold text-[#0b1220]">
+                Apparatus Tools
+              </h3>
+              <span className="text-xs font-semibold capitalize text-[#0051c3]">
+                {settings.toolMode}
+              </span>
             </div>
-            <div className="mt-3 grid grid-cols-3 gap-1.5">
+            <div className="mt-3 grid grid-cols-3 gap-2">
               {TOOL_ITEMS.map(({ id, label, icon: Icon }) => {
                 const active = settings.toolMode === id;
                 return (
@@ -427,10 +455,10 @@ export const InkLabControls: React.FC<InkLabControlsProps> = ({
                     data-testid={`ink-tool-${id}`}
                     aria-pressed={active}
                     onClick={() => onChange((s) => ({ ...s, toolMode: id }))}
-                    className={`flex items-center justify-center gap-1.5 border px-2 py-2 font-mono text-[10px] tracking-[0.1em] transition-colors whitespace-nowrap ${
+                    className={`cf-tap flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg border px-2 py-2 text-xs font-semibold transition-colors whitespace-nowrap ${
                       active
-                        ? 'border-[#e69138] bg-[#e69138]/16 text-white'
-                        : 'border-white/12 text-white/70 hover:border-white/35 hover:text-white'
+                        ? 'border-[#d45d07] bg-orange-50 text-[#9a3412]'
+                        : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50'
                     }`}
                   >
                     <Icon className="h-3.5 w-3.5 shrink-0" />
@@ -440,12 +468,12 @@ export const InkLabControls: React.FC<InkLabControlsProps> = ({
               })}
             </div>
 
-            <div className="mt-4 border-t border-white/10 pt-3">
-              <div className="flex items-center justify-between font-mono text-[10px] tracking-[0.18em] text-white/55">
-                <span>OPTICAL VIEWING BENCH</span>
-                <span className="text-white/40">2D OPTICS</span>
+            <div className="mt-4 border-t border-slate-200 pt-3">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-semibold text-[#0b1220]">Viewing Stage</span>
+                <span className="text-xs text-slate-500">2D Optics</span>
               </div>
-              <div className="mt-2 grid grid-cols-2 gap-1.5">
+              <div className="mt-2 grid grid-cols-2 gap-2">
                 {BACKDROP_ITEMS.map((item) => {
                   const active = settings.backdrop === item.id;
                   return (
@@ -455,10 +483,10 @@ export const InkLabControls: React.FC<InkLabControlsProps> = ({
                       data-testid={`ink-backdrop-${item.id}`}
                       aria-pressed={active}
                       onClick={() => onChange((s) => ({ ...s, backdrop: item.id }))}
-                      className={`border px-2.5 py-1.5 font-mono text-[10px] tracking-[0.1em] transition-colors whitespace-nowrap ${
+                      className={`cf-tap min-h-[36px] rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
                         active
-                          ? 'border-[#19c4b0] bg-[#19c4b0]/14 text-white'
-                          : 'border-white/12 text-white/65 hover:border-white/30 hover:text-white'
+                          ? 'border-[#0051c3] bg-blue-50 font-semibold text-[#0051c3]'
+                          : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50'
                       }`}
                     >
                       {item.label}
@@ -470,12 +498,14 @@ export const InkLabControls: React.FC<InkLabControlsProps> = ({
           </div>
 
           {/* Curated Experiments + Live Chemical Reaction Feed */}
-          <div className="border border-white/15 bg-[#100d0a] p-4">
-            <div className="flex items-center justify-between border-b border-white/10 pb-2.5 font-mono text-[10px] tracking-[0.18em] text-white/55">
-              <span>03. REACTION LAB &amp; PRESETS</span>
-              <span className="text-[#e69138]">LIVE FEED</span>
+          <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+            <div className="flex items-center justify-between border-b border-slate-200 pb-2.5">
+              <h3 className="font-display text-sm font-bold text-[#0b1220]">
+                Reaction Experiments
+              </h3>
+              <span className="text-xs font-semibold text-[#b84e05]">1-Click Presets</span>
             </div>
-            <div className="mt-3 grid grid-cols-2 gap-1.5">
+            <div className="mt-3 grid grid-cols-2 gap-2">
               {INK_PRESETS.map((preset) => (
                 <button
                   key={preset.id}
@@ -483,7 +513,7 @@ export const InkLabControls: React.FC<InkLabControlsProps> = ({
                   data-testid={`ink-preset-${preset.id}`}
                   onClick={() => onTriggerPreset(preset.id)}
                   title={preset.desc}
-                  className="border border-white/14 bg-white/[0.02] px-2.5 py-2 text-left font-mono text-[10px] tracking-[0.1em] text-white/80 transition-colors hover:border-[#e69138]/75 hover:bg-[#e69138]/12 hover:text-white whitespace-nowrap truncate"
+                  className="cf-tap min-h-[38px] truncate rounded-lg border border-slate-200 bg-white px-3 py-2 text-left text-xs font-medium text-slate-800 transition-colors hover:border-[#d45d07] hover:bg-orange-50/50 hover:text-[#9a3412]"
                 >
                   {preset.label}
                 </button>
@@ -491,66 +521,75 @@ export const InkLabControls: React.FC<InkLabControlsProps> = ({
             </div>
 
             {/* Live Observed Reactions Log */}
-            <div className="mt-3 border-t border-white/10 pt-2.5">
-              <div className="flex items-center justify-between font-mono text-[9px] tracking-[0.16em] text-white/50">
-                <span>DETECTED REACTIONS</span>
-                <span className="text-[#19c4b0] tabular-nums">{reactionLog.length} ACTIVE</span>
+            <div className="mt-3.5 border-t border-slate-200 pt-3">
+              <div className="flex items-center justify-between text-xs">
+                <span className="font-semibold text-[#0b1220]">Detected Reactions</span>
+                <span className="font-mono text-xs font-semibold text-[#0051c3] tabular-nums">
+                  {reactionLog.length} active
+                </span>
               </div>
               {reactionLog.length > 0 ? (
-                <div data-testid="ink-reaction-feed" className="mt-1.5 space-y-1">
+                <div data-testid="ink-reaction-feed" className="mt-2 space-y-1.5">
                   {reactionLog.slice(0, 4).map((item) => (
                     <div
                       key={item.id}
-                      className="flex items-center justify-between gap-2 border-l-2 bg-white/[0.02] px-2 py-1 font-mono text-[10px]"
+                      className="flex items-center justify-between gap-2 rounded-lg border border-slate-200 border-l-4 bg-slate-50 px-2.5 py-1.5 text-xs"
                       style={{ borderLeftColor: item.accent }}
                     >
                       <div className="min-w-0">
-                        <div className="truncate text-white/90">{item.title}</div>
-                        <div className="truncate text-[9px] text-white/50">{item.equation}</div>
+                        <div className="truncate font-semibold text-[#0b1220]">{item.title}</div>
+                        <div className="truncate font-mono text-[11px] text-slate-500">
+                          {formatChemicalFormula(item.equation)}
+                        </div>
                       </div>
-                      <span className="shrink-0 text-[9px] text-white/55 tabular-nums">
+                      <span className="shrink-0 font-mono text-[11px] font-semibold text-slate-600 tabular-nums">
                         ×{item.count}
                       </span>
                     </div>
                   ))}
                 </div>
               ) : (
-                <p className="mt-1.5 font-mono text-[10px] text-white/45">
-                  Mix reactive pairs (e.g. Baking Soda + Vinegar, Sodium + Water, Ink + Bleach) or click WHAT IS THIS? for 1-click recipes.
+                <p className="mt-1.5 text-xs leading-relaxed text-slate-500">
+                  Mix reactive pairs (such as Baking Soda + Vinegar or Sodium + Water), or open the
+                  Chemical Index for guided recipes.
                 </p>
               )}
             </div>
 
             {/* Live Cursor Sample Probe Readout */}
-            <div className="mt-3 border-t border-white/10 pt-2.5 font-mono text-[10px] text-white/60 tabular-nums">
-              <div className="flex items-center justify-between text-white/45">
-                <span>LIVE CELL PROBE</span>
-                <span>{probe && !probe.empty ? probe.formula : 'HOVER CANVAS'}</span>
+            <div className="mt-3.5 border-t border-slate-200 pt-3 text-xs tabular-nums">
+              <div className="flex items-center justify-between text-slate-500">
+                <span className="font-semibold text-slate-700">Live Sample Probe</span>
+                <span className="font-mono font-medium">
+                  {probe && !probe.empty ? formatChemicalFormula(probe.formula) : 'Hover canvas'}
+                </span>
               </div>
-              <div data-testid="ink-probe-readout" className="mt-1 truncate text-white/85">
+              <div data-testid="ink-probe-readout" className="mt-1 truncate font-mono text-xs text-[#0b1220]">
                 {probe && !probe.empty
                   ? `${probe.name} · ${Math.round(probe.temp)}°C · pH ${probe.pH.toFixed(1)} · ${probe.density} g/cm³`
-                  : 'Empty cuvette · Hover over any sample to inspect'}
+                  : 'Empty vessel — hover over any sample to inspect'}
               </div>
             </div>
           </div>
         </div>
 
         {/* PANEL 03: CHAMBER ENVIRONMENT & NATURAL LAWS */}
-        <div className="flex flex-col justify-between border border-white/15 bg-[#100d0a] p-4">
+        <div className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
           <div>
-            <div className="flex items-center justify-between border-b border-white/10 pb-2.5 font-mono text-[10px] tracking-[0.18em] text-white/55">
-              <span>04. NATURAL LAWS &amp; ENVIRONMENT</span>
-              <span className="text-[#19c4b0]">THERMO · FLUID</span>
+            <div className="flex items-center justify-between border-b border-slate-200 pb-2.5">
+              <h3 className="font-display text-sm font-bold text-[#0b1220]">
+                Environment &amp; Physics
+              </h3>
+              <span className="text-xs font-medium text-slate-500">Thermo · Fluid</span>
             </div>
-            <div className="mt-3.5 space-y-3">
+            <div className="mt-4 space-y-3.5">
               <LabRange
                 id="ink-gravity"
-                label="GRAVITY FIELD"
+                label="Gravity Field"
                 valueLabel={
                   Math.abs(settings.gravity) < 0.08
-                    ? '0.00G ZERO-G'
-                    : `${settings.gravity.toFixed(2)}G`
+                    ? '0.00 g (Zero-G)'
+                    : `${settings.gravity.toFixed(2)} g`
                 }
                 min={-1.0}
                 max={2.2}
@@ -561,7 +600,7 @@ export const InkLabControls: React.FC<InkLabControlsProps> = ({
               />
               <LabRange
                 id="ink-temp"
-                label="CHAMBER AMBIENT TEMP"
+                label="Chamber Temperature"
                 valueLabel={`${Math.round(settings.ambientTemp)}°C`}
                 min={-180}
                 max={400}
@@ -571,8 +610,8 @@ export const InkLabControls: React.FC<InkLabControlsProps> = ({
               />
               <LabRange
                 id="ink-brush"
-                label="NOZZLE / TOOL RADIUS"
-                valueLabel={`${settings.brushSize}PX`}
+                label="Dropper Radius"
+                valueLabel={`${settings.brushSize} px`}
                 min={1}
                 max={20}
                 step={1}
@@ -582,7 +621,7 @@ export const InkLabControls: React.FC<InkLabControlsProps> = ({
               />
               <LabRange
                 id="ink-diffusion"
-                label="DIFFUSION & FLUIDITY"
+                label="Diffusion & Fluidity"
                 valueLabel={`${Math.round(settings.diffusion * 100)}%`}
                 min={0.15}
                 max={1.6}
@@ -593,10 +632,10 @@ export const InkLabControls: React.FC<InkLabControlsProps> = ({
               />
               <LabRange
                 id="ink-wind"
-                label="AIR CONVECTION / WIND"
+                label="Air Convection"
                 valueLabel={
                   Math.abs(settings.wind) < 0.05
-                    ? 'CALM'
+                    ? 'Calm'
                     : `${settings.wind > 0 ? '+' : ''}${settings.wind.toFixed(2)}`
                 }
                 min={-1.0}
@@ -608,8 +647,8 @@ export const InkLabControls: React.FC<InkLabControlsProps> = ({
               />
               <LabRange
                 id="ink-timescale"
-                label="SIMULATION RATE"
-                valueLabel={`${settings.timeScale.toFixed(2)}X`}
+                label="Simulation Speed"
+                valueLabel={`${settings.timeScale.toFixed(2)}×`}
                 min={0.25}
                 max={2.0}
                 step={0.05}
@@ -619,21 +658,19 @@ export const InkLabControls: React.FC<InkLabControlsProps> = ({
             </div>
           </div>
 
-          <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3">
-            <span className="font-mono text-[10px] tracking-[0.16em] text-white/70">
-              AUTO PIPETTE NOZZLE
-            </span>
+          <div className="mt-4 flex items-center justify-between border-t border-slate-200 pt-3">
+            <span className="text-xs font-semibold text-slate-700">Auto-Pour Nozzle</span>
             <button
               type="button"
               aria-pressed={settings.autoPour}
               onClick={() => onChange((s) => ({ ...s, autoPour: !s.autoPour }))}
-              className={`border px-3 py-1 font-mono text-[10px] tracking-[0.16em] transition-colors whitespace-nowrap ${
+              className={`cf-tap min-h-[36px] rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
                 settings.autoPour
-                  ? 'border-[#19c4b0] bg-[#19c4b0]/15 text-[#19c4b0]'
-                  : 'border-white/20 text-white/60 hover:border-white/40 hover:text-white'
+                  ? 'border-[#0051c3] bg-blue-50 text-[#0051c3]'
+                  : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50'
               }`}
             >
-              {settings.autoPour ? 'ACTIVE' : 'MANUAL'}
+              {settings.autoPour ? 'Active' : 'Manual'}
             </button>
           </div>
         </div>

@@ -1,180 +1,223 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { animate, stagger } from 'animejs';
-import { ArrowDown } from 'lucide-react';
-import { HERO_IMAGE_SRC } from '../data/chapters';
+import React from 'react';
+import { motion } from 'motion/react';
+import { ArrowRight, ChevronRight, Layers, SlidersHorizontal } from 'lucide-react';
+import type { ChapterStyleId } from '../data/chapters';
 
 interface HeroSectionProps {
-  onEnterRealms: () => void;
+  onOpenLab: () => void;
+  onBrowseDimensions: () => void;
+  onLaunchLab: (styleId: ChapterStyleId) => void;
   reducedMotion: boolean;
 }
 
-const HEADLINE_LINES = ['IMMERSIVE', 'DIGITAL', 'REALMS.'];
+const FEATURED_WORKBENCHES: readonly {
+  id: ChapterStyleId;
+  num: string;
+  title: string;
+  subtitle: string;
+  tag: string;
+}[] = [
+  {
+    id: 'ink',
+    num: '01',
+    title: 'Ink Chemistry Bench',
+    subtitle: '218 reactive compounds with fluid plumes and thermal diffusion',
+    tag: 'Fluid Physics',
+  },
+  {
+    id: 'origami',
+    num: '09',
+    title: '3D Origami Teacher',
+    subtitle: 'Step-by-step multi-sheet paper folding with 25+ tactile controls',
+    tag: '3D Interactive',
+  },
+  {
+    id: 'isometric-city',
+    num: '15',
+    title: 'Isometric City Builder',
+    subtitle: 'Orthographic Three.js metropolis with click-to-build plots',
+    tag: '3D WebGL',
+  },
+  {
+    id: 'reaction-diffusion',
+    num: '16',
+    title: 'Gray-Scott Morphogenesis',
+    subtitle: 'Live coral, cell mitosis, and Turing stripe reaction PDE',
+    tag: 'Bio PDE',
+  },
+];
 
-export const HeroSection: React.FC<HeroSectionProps> = ({ onEnterRealms, reducedMotion }) => {
-  const headlineRef = useRef<HTMLHeadingElement | null>(null);
-  const ctaRef = useRef<HTMLButtonElement | null>(null);
-  const [heroImgError, setHeroImgError] = useState(false);
+const HERO_METRICS = [
+  { value: '20', label: 'Interactive visual labs' },
+  { value: '218', label: 'Simulated chemical compounds' },
+  { value: '60 fps', label: 'Real-time 2D & 3D WebGL' },
+  { value: '100%', label: 'Keyboard & touch accessible' },
+];
 
-  // Staggered letter-by-letter hero reveal using Anime.js
-  useEffect(() => {
-    const container = headlineRef.current;
-    if (!container || reducedMotion) return;
+const EASE_SNAPPY = [0.22, 1, 0.36, 1] as const;
 
-    const chars = container.querySelectorAll<HTMLElement>('.hero-char');
-    if (chars.length === 0) return;
-
-    const anim = animate(chars, {
-      opacity: [0, 1],
-      translateY: [32, 0],
-      duration: 720,
-      delay: stagger(28, { start: 80 }),
-      ease: 'outExpo',
-    });
-
-    return () => {
-      anim.pause();
-    };
-  }, [reducedMotion]);
-
-  // Subtle magnetic CTA response on desktop
-  const handleCtaMove = (e: React.MouseEvent<HTMLButtonElement>) => {
-    if (reducedMotion || !ctaRef.current) return;
-    const rect = ctaRef.current.getBoundingClientRect();
-    const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.22;
-    const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.22;
-    ctaRef.current.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
-  };
-
-  const handleCtaLeave = () => {
-    if (!ctaRef.current) return;
-    ctaRef.current.style.transform = 'translate3d(0, 0, 0)';
-  };
-
+export const HeroSection: React.FC<HeroSectionProps> = ({
+  onOpenLab,
+  onBrowseDimensions,
+  onLaunchLab,
+  reducedMotion,
+}) => {
   return (
     <section
       id="top"
-      aria-label="Immersive Digital Realms entry"
-      className="hero-section relative flex min-h-[calc(100vh-76px)] w-full flex-col justify-between overflow-hidden px-6 pb-10 pt-12 md:px-10 md:pt-16 lg:px-16 xl:px-24"
+      aria-labelledby="hero-heading"
+      className="relative overflow-hidden border-b border-slate-200 bg-white"
     >
-      {/* Background Cavern Artwork with GSAP ScrollTrigger scale 1.15 -> 1.0 */}
-      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-        <div className="hero-parallax-media h-full w-full scale-[1.12] will-change-transform">
-          {!heroImgError ? (
-            <img
-              src={HERO_IMAGE_SRC}
-              alt="Monumental obsidian cavern shaft illuminated by torch amber and electric teal light"
-              referrerPolicy="no-referrer"
-              onError={() => setHeroImgError(true)}
-              className="h-full w-full object-cover opacity-48"
-            />
-          ) : (
-            <div className="h-full w-full bg-[#120e0b]" />
-          )}
-        </div>
+      {/* Subtle Cloudflare architectural dot grid & warm horizon tint */}
+      <div
+        aria-hidden="true"
+        className="cf-dot-grid pointer-events-none absolute inset-0 opacity-60"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 -top-24 h-[460px] w-[560px] rounded-full"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(243,128,32,0.11) 0%, rgba(243,128,32,0.03) 45%, transparent 72%)',
+        }}
+      />
 
-        {/* ShaderGradient-inspired CSS Mesh Lighting (Amber, Teal, Violet) — filter-free soft radial gradients */}
-        <div
-          aria-hidden="true"
-          className="hero-mesh-amber absolute -left-[14%] top-[2%] h-[78vh] w-[66vw] rounded-full"
-          style={{
-            background:
-              'radial-gradient(circle, rgba(230,145,56,0.34) 0%, rgba(230,145,56,0.12) 38%, transparent 72%)',
-          }}
-        />
-        <div
-          aria-hidden="true"
-          className="hero-mesh-teal absolute -right-[12%] bottom-[2%] h-[72vh] w-[62vw] rounded-full"
-          style={{
-            background:
-              'radial-gradient(circle, rgba(25,196,176,0.28) 0%, rgba(25,196,176,0.09) 40%, transparent 72%)',
-          }}
-        />
-        <div
-          aria-hidden="true"
-          className="hero-mesh-violet absolute left-[28%] top-[18%] h-[60vh] w-[54vw] rounded-full"
-          style={{
-            background:
-              'radial-gradient(circle, rgba(138,92,246,0.20) 0%, rgba(138,92,246,0.06) 42%, transparent 72%)',
-          }}
-        />
-
-        {/* Editorial Contrast Scrim */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0c0a08]/65 via-[#0c0a08]/45 to-[#0c0a08]" />
-      </div>
-
-      {/* Top Technical Metadata Strip */}
-      <div className="relative z-10 mx-auto flex w-full max-w-[1380px] flex-wrap items-center justify-between gap-4 font-mono text-[11px] tracking-[0.22em] text-white/55">
-        <span>EXPEDITION 01 · GENERATIVE ART ARCHIVE</span>
-        <span className="hidden sm:inline tabular-nums">64.1466° N / 21.9426° W</span>
-        <span className="tabular-nums">ELEVATION 0000M</span>
-      </div>
-
-      {/* Main Monumental Headline Composition */}
-      <div className="relative z-10 mx-auto my-auto w-full max-w-[1380px] py-8 md:py-10">
-        <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,0.85fr)]">
-          <div>
-            <h1
-              ref={headlineRef}
-              className="font-display text-[clamp(3.8rem,10.6vw,9.8rem)] font-black uppercase leading-[0.83] tracking-[-0.025em] text-[#f5f2ed]"
-            >
-              {HEADLINE_LINES.map((line, lineIdx) => (
-                <span key={line} className="block overflow-hidden pb-1 whitespace-nowrap">
-                  {line.split('').map((ch, charIdx) => (
-                    <span
-                      key={`${lineIdx}-${charIdx}`}
-                      className="hero-char inline-block will-change-transform"
-                    >
-                      {ch}
-                    </span>
-                  ))}
-                </span>
-              ))}
-            </h1>
-          </div>
-
-          <div className="flex flex-col items-start lg:pb-3">
-            <p className="max-w-[390px] font-sans text-[16px] leading-[1.65] tracking-[0.01em] text-white/90 md:text-[17px]">
-              Twenty dimensions of generative art. One descent into the unknown.
+      <div className="relative mx-auto max-w-[1280px] px-6 pb-14 pt-12 md:px-8 md:pb-16 md:pt-16 lg:pb-20 lg:pt-20">
+        {/* 12-Column Split Grid with 32px gutters — designed to read cleanly Above the Fold */}
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10">
+          {/* Primary Column (7 cols): Clear 1 -> 2 -> 3 Visual Hierarchy */}
+          <motion.div
+            initial={reducedMotion ? false : { opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.42, ease: EASE_SNAPPY }}
+            className="lg:col-span-7"
+          >
+            {/* Quiet unboxed text kicker (zero pill clutter) */}
+            <p className="text-sm font-semibold tracking-[-0.01em] text-[#d45d07]">
+              Interactive Physics &amp; Generative Art Studio
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-5">
+            {/* 1st: Dominant Display Headline (tight leading, balanced lines) */}
+            <h1
+              id="hero-heading"
+              className="mt-3 max-w-[16ch] font-display text-[clamp(2.45rem,4.3vw,3.75rem)] font-extrabold leading-[1.07] tracking-[-0.032em] text-[#0b1220]"
+            >
+              Explore twenty real-time visual laboratories.
+            </h1>
+
+            {/* 2nd: Readable Supporting Prose (60–75ch line length, 1.65 line height) */}
+            <p className="mt-5 max-w-[62ch] text-[17px] leading-[1.65] text-slate-600 md:text-[18px]">
+              Experiment with live fluid chemistry, 3D paper folding, optical prisms, wave
+              interference, and biological morphogenesis right in your browser—engineered for speed,
+              precision, and effortless control.
+            </p>
+
+            {/* 3rd: Clear Primary & Secondary Action Pair */}
+            <div className="mt-8 flex flex-wrap items-center gap-4">
               <button
-                ref={ctaRef}
                 type="button"
-                onClick={onEnterRealms}
-                onMouseMove={handleCtaMove}
-                onMouseLeave={handleCtaLeave}
-                className="liquid-glass liquid-glass-shine inline-flex items-center gap-3 border border-[#e69138]/65 px-7 py-3.5 font-mono text-xs tracking-[0.24em] text-[#f5f2ed] transition-[transform,border-color,background-color] duration-200 hover:border-[#e69138] hover:bg-[#e69138]/15 whitespace-nowrap shrink-0"
-                data-cursor="expand"
+                onClick={onOpenLab}
+                className="cf-btn-primary group inline-flex items-center gap-2 rounded-lg px-6 py-3 text-[15px] font-semibold whitespace-nowrap shrink-0"
               >
-                <span>ENTER THE REALMS</span>
-                <ArrowDown className="h-3.5 w-3.5 text-[#e69138]" />
+                <span>Launch Interactive Lab</span>
+                <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-1" />
+              </button>
+
+              <button
+                type="button"
+                onClick={onBrowseDimensions}
+                className="cf-btn-secondary inline-flex items-center gap-2 rounded-lg px-5 py-3 text-[15px] font-medium whitespace-nowrap shrink-0"
+              >
+                <Layers className="h-4 w-4 text-slate-500" />
+                <span>Browse 20 Dimensions</span>
               </button>
             </div>
+          </motion.div>
 
-            <div className="mt-8 flex items-center gap-4 font-mono text-[11px] tracking-[0.18em] text-white/45">
-              <span className="tabular-nums">20 CHAPTERS</span>
-              <span aria-hidden="true">·</span>
-              <span>LIVE 2D LAB</span>
-              <span aria-hidden="true">·</span>
-              <span className="tabular-nums">-2000M</span>
+          {/* Secondary Column (5 cols): High-Utility Quick-Launch Workbench Card */}
+          <motion.div
+            initial={reducedMotion ? false : { opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.48, delay: 0.08, ease: EASE_SNAPPY }}
+            className="lg:col-span-5"
+          >
+            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_14px_38px_-18px_rgba(15,23,42,0.12)] sm:p-6">
+              <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+                <div>
+                  <h2 className="font-display text-base font-bold tracking-[-0.015em] text-[#0b1220]">
+                    Quick-Launch Workbenches
+                  </h2>
+                  <p className="mt-0.5 text-xs text-slate-500">
+                    Jump straight into a featured live simulation
+                  </p>
+                </div>
+                <span className="font-mono text-xs font-medium text-slate-400 tabular-nums">
+                  4 / 20
+                </span>
+              </div>
+
+              <div className="mt-3 divide-y divide-slate-100">
+                {FEATURED_WORKBENCHES.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => onLaunchLab(item.id)}
+                    className="cf-tap group flex w-full items-center justify-between gap-4 rounded-xl px-2.5 py-3 text-left transition-colors duration-150 hover:bg-slate-50"
+                  >
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2.5">
+                        <span className="font-mono text-xs font-medium text-[#d45d07] tabular-nums">
+                          {item.num}
+                        </span>
+                        <span className="truncate font-display text-sm font-semibold text-[#0b1220] group-hover:text-[#d45d07] transition-colors duration-150">
+                          {item.title}
+                        </span>
+                      </div>
+                      <p className="mt-1 truncate text-xs leading-[1.45] text-slate-600">
+                        {item.subtitle}
+                      </p>
+                    </div>
+                    <div className="flex shrink-0 items-center gap-2">
+                      <span className="hidden font-mono text-[11px] text-slate-400 sm:inline">
+                        {item.tag}
+                      </span>
+                      <ChevronRight className="h-4 w-4 text-slate-400 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-[#d45d07]" />
+                    </div>
+                  </button>
+                ))}
+              </div>
+
+              <div className="mt-3 border-t border-slate-100 pt-3.5">
+                <button
+                  type="button"
+                  onClick={onOpenLab}
+                  className="group inline-flex items-center gap-1.5 text-xs font-semibold text-[#0051c3] transition-colors duration-150 hover:text-[#003b8f]"
+                >
+                  <SlidersHorizontal className="h-3.5 w-3.5 text-[#f38020]" />
+                  <span>Open full 20-module laboratory deck</span>
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5" />
+                </button>
+              </div>
             </div>
-          </div>
+          </motion.div>
         </div>
-      </div>
 
-      {/* Bottom Scroll Indicator */}
-      <div className="relative z-10 mx-auto flex w-full max-w-[1380px] items-center justify-between border-t border-white/10 pt-5 font-mono text-[11px] tracking-[0.24em] text-white/55">
-        <button
-          type="button"
-          onClick={onEnterRealms}
-          className="group inline-flex items-center gap-3 text-white/75 transition-colors hover:text-[#e69138]"
-          data-cursor="expand"
+        {/* Full-Width 4-Column Metric Strip Below Hero Split */}
+        <motion.div
+          initial={reducedMotion ? false : { opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.46, delay: 0.14, ease: EASE_SNAPPY }}
+          className="mt-12 grid grid-cols-2 gap-6 border-t border-slate-200 pt-8 md:mt-16 md:grid-cols-4 md:gap-8"
         >
-          <span className="h-px w-8 bg-[#e69138] transition-all duration-300 group-hover:w-14" />
-          <span>DESCEND TO EXPLORE</span>
-        </button>
-        <span className="hidden sm:inline text-white/40">SCROLL TO DESCEND</span>
+          {HERO_METRICS.map((metric) => (
+            <div key={metric.label}>
+              <div className="font-display text-2xl font-extrabold tracking-[-0.025em] text-[#0b1220] tabular-nums md:text-3xl">
+                {metric.value}
+              </div>
+              <div className="mt-1 text-sm leading-[1.45] text-slate-600">{metric.label}</div>
+            </div>
+          ))}
+        </motion.div>
       </div>
     </section>
   );

@@ -1,0 +1,32 @@
+# REALMS® — Robots & AI Answer Crawler Policy
+User-agent: *
+Allow: /
+
+# Search Engines
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# Answer Engines & LLM Citations (AEO)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://ais-pre-ifp77hu2r7ua7oxboosayq-191352478492.asia-southeast1.run.app/sitemap.xml
+# LLMs & Answer Engine Index: https://ais-pre-ifp77hu2r7ua7oxboosayq-191352478492.asia-southeast1.run.app/llms.txt

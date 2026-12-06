@@ -1,5 +1,5 @@
 import React from 'react';
-import { Sparkles, Upload } from 'lucide-react';
+import { RefreshCw, Upload } from 'lucide-react';
 import {
   BOIDS_SPECIES,
   type BoidsCursorMode,
@@ -57,18 +57,20 @@ const MiniSlider: React.FC<MiniSliderProps> = ({
 }) => {
   const accentClass =
     accent === 'teal'
-      ? 'text-[#19c4b0]'
+      ? 'text-[#0051c3]'
       : accent === 'light'
-        ? 'text-white/90'
-        : 'text-[#e69138]';
+        ? 'text-[#0b1220]'
+        : 'text-[#b84e05]';
 
   return (
     <div>
-      <div className="flex items-center justify-between font-mono text-[10px] tracking-[0.16em]">
-        <label htmlFor={id} className="text-white/65">
+      <div className="flex items-center justify-between gap-2 text-xs">
+        <label htmlFor={id} className="font-medium text-slate-700">
           {label}
         </label>
-        <span className={`${accentClass} tabular-nums`}>{valueLabel}</span>
+        <span className={`font-mono text-xs font-semibold tabular-nums ${accentClass}`}>
+          {valueLabel}
+        </span>
       </div>
       <input
         id={id}
@@ -78,11 +80,18 @@ const MiniSlider: React.FC<MiniSliderProps> = ({
         step={step}
         value={value}
         onChange={(e) => onChange(parseFloat(e.target.value))}
-        className="lab-slider mt-1.5"
+        className="lab-slider mt-2"
       />
     </div>
   );
 };
+
+const cardClass =
+  'rounded-xl border border-slate-200 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)]';
+const activeOrange = 'border-[#d45d07] bg-orange-50 font-semibold text-[#9a3412]';
+const activeBlue = 'border-[#0051c3] bg-blue-50 font-semibold text-[#0051c3]';
+const idleBtn =
+  'border-slate-200 bg-white font-medium text-slate-700 hover:border-slate-300 hover:bg-slate-50 hover:text-[#0b1220]';
 
 /* ==========================================================================
    MODULE 06 — ARTICULATED BOIDS ECOSYSTEM CONTROLS
@@ -95,10 +104,10 @@ export const BoidsLabControls: React.FC<{
 
   return (
     <>
-      <div className="border border-white/15 bg-[#100d0a] p-4">
-        <div className="flex items-center justify-between border-b border-white/10 pb-2.5 font-mono text-[10px] tracking-[0.2em] text-white/55">
-          <span>01 / CREATURE SPECIES</span>
-          <span className="text-[#19c4b0]">{activeSpecies.habitat.toUpperCase()}</span>
+      <div className={cardClass}>
+        <div className="flex items-center justify-between border-b border-slate-200 pb-2.5">
+          <h3 className="font-display text-sm font-bold text-[#0b1220]">Creature Species</h3>
+          <span className="text-xs font-medium text-[#0051c3]">{activeSpecies.habitat}</span>
         </div>
         <div className="mt-3 grid grid-cols-2 gap-2">
           {BOIDS_SPECIES.map((sp) => {
@@ -110,10 +119,8 @@ export const BoidsLabControls: React.FC<{
                 data-testid={`boids-species-${sp.id}`}
                 aria-pressed={active}
                 onClick={() => onChange((s) => ({ ...s, species: sp.id as BoidsSpeciesId }))}
-                className={`border px-2.5 py-2 text-left font-mono text-[10px] tracking-[0.12em] transition-colors ${
-                  active
-                    ? 'border-[#19c4b0] bg-[#19c4b0]/14 text-white'
-                    : 'border-white/12 text-white/65 hover:border-white/30 hover:text-white'
+                className={`cf-tap min-h-[38px] rounded-lg border px-2.5 py-2 text-left text-xs transition-colors ${
+                  active ? activeBlue : idleBtn
                 }`}
               >
                 {sp.label}
@@ -121,13 +128,13 @@ export const BoidsLabControls: React.FC<{
             );
           })}
         </div>
-        <p className="mt-2.5 font-sans text-xs leading-[1.55] text-white/60">{activeSpecies.desc}</p>
+        <p className="mt-2.5 text-xs leading-relaxed text-slate-600">{activeSpecies.desc}</p>
       </div>
 
-      <div className="border border-white/15 bg-[#100d0a] p-4">
-        <div className="flex items-center justify-between border-b border-white/10 pb-2.5 font-mono text-[10px] tracking-[0.2em] text-white/55">
-          <span>02 / INTERACTION MODE</span>
-          <span className="text-[#e69138]">ECOLOGY</span>
+      <div className={cardClass}>
+        <div className="flex items-center justify-between border-b border-slate-200 pb-2.5">
+          <h3 className="font-display text-sm font-bold text-[#0b1220]">Interaction Mode</h3>
+          <span className="text-xs font-medium text-slate-500">Ecology</span>
         </div>
         <div className="mt-3 grid grid-cols-2 gap-2">
           {(
@@ -147,10 +154,8 @@ export const BoidsLabControls: React.FC<{
                 onClick={() =>
                   onChange((s) => ({ ...s, cursorMode: modeId as BoidsCursorMode }))
                 }
-                className={`border px-2.5 py-2 font-mono text-[10px] tracking-[0.12em] ${
-                  active
-                    ? 'border-[#e69138] bg-[#e69138]/14 text-white'
-                    : 'border-white/12 text-white/65 hover:border-white/30'
+                className={`cf-tap min-h-[38px] rounded-lg border px-2.5 py-2 text-xs ${
+                  active ? activeOrange : idleBtn
                 }`}
               >
                 {label}
@@ -160,15 +165,15 @@ export const BoidsLabControls: React.FC<{
         </div>
       </div>
 
-      <div className="border border-white/15 bg-[#100d0a] p-4">
-        <div className="flex items-center justify-between border-b border-white/10 pb-2.5 font-mono text-[10px] tracking-[0.2em] text-white/55">
-          <span>03 / FLOCKING DYNAMICS</span>
-          <span className="text-[#19c4b0]">KINEMATICS</span>
+      <div className={cardClass}>
+        <div className="flex items-center justify-between border-b border-slate-200 pb-2.5">
+          <h3 className="font-display text-sm font-bold text-[#0b1220]">Flocking Dynamics</h3>
+          <span className="text-xs font-medium text-slate-500">Kinematics</span>
         </div>
         <div className="mt-4 space-y-3.5">
           <MiniSlider
             id="boids-count"
-            label="SCHOOL POPULATION"
+            label="School Population"
             valueLabel={`${settings.count}`}
             min={20}
             max={110}
@@ -179,7 +184,7 @@ export const BoidsLabControls: React.FC<{
           />
           <MiniSlider
             id="boids-cohesion"
-            label="COHESION"
+            label="Cohesion"
             valueLabel={settings.cohesion.toFixed(2)}
             min={0.1}
             max={2.0}
@@ -189,7 +194,7 @@ export const BoidsLabControls: React.FC<{
           />
           <MiniSlider
             id="boids-alignment"
-            label="ALIGNMENT"
+            label="Alignment"
             valueLabel={settings.alignment.toFixed(2)}
             min={0.1}
             max={2.0}
@@ -200,7 +205,7 @@ export const BoidsLabControls: React.FC<{
           />
           <MiniSlider
             id="boids-separation"
-            label="SEPARATION"
+            label="Separation"
             valueLabel={settings.separation.toFixed(2)}
             min={0.4}
             max={2.4}
@@ -210,8 +215,8 @@ export const BoidsLabControls: React.FC<{
           />
           <MiniSlider
             id="boids-speed"
-            label="SWIM SPEED"
-            valueLabel={`${settings.speed.toFixed(2)}X`}
+            label="Swim Speed"
+            valueLabel={`${settings.speed.toFixed(2)}×`}
             min={0.4}
             max={2.0}
             step={0.05}
@@ -220,18 +225,16 @@ export const BoidsLabControls: React.FC<{
             onChange={(v) => onChange((s) => ({ ...s, speed: v }))}
           />
         </div>
-        <div className="mt-4 border-t border-white/10 pt-3">
+        <div className="mt-4 border-t border-slate-200 pt-3">
           <button
             type="button"
             aria-pressed={settings.showCaustics}
             onClick={() => onChange((s) => ({ ...s, showCaustics: !s.showCaustics }))}
-            className={`w-full border px-2.5 py-1.5 font-mono text-[10px] tracking-[0.14em] ${
-              settings.showCaustics
-                ? 'border-[#19c4b0] bg-[#19c4b0]/15 text-[#19c4b0]'
-                : 'border-white/15 text-white/60'
+            className={`cf-tap min-h-[38px] w-full rounded-lg border px-3 py-1.5 text-xs font-semibold ${
+              settings.showCaustics ? activeBlue : idleBtn
             }`}
           >
-            SUNLIGHT WATER CAUSTICS: {settings.showCaustics ? 'ON' : 'OFF'}
+            Sunlight Water Caustics: {settings.showCaustics ? 'On' : 'Off'}
           </button>
         </div>
       </div>
@@ -250,10 +253,12 @@ export const AuroraLabControls: React.FC<{
 
   return (
     <>
-      <div className="border border-white/15 bg-[#100d0a] p-4">
-        <div className="flex items-center justify-between border-b border-white/10 pb-2.5 font-mono text-[10px] tracking-[0.2em] text-white/55">
-          <span>01 / AURORA SPECIES</span>
-          <span className="text-[#19c4b0]">{activeSpecies.altitude}</span>
+      <div className={cardClass}>
+        <div className="flex items-center justify-between border-b border-slate-200 pb-2.5">
+          <h3 className="font-display text-sm font-bold text-[#0b1220]">Aurora Species</h3>
+          <span className="font-mono text-xs font-semibold text-[#0051c3]">
+            {activeSpecies.altitude}
+          </span>
         </div>
         <div className="mt-3 grid grid-cols-2 gap-2">
           {AURORA_SPECIES.map((sp) => {
@@ -265,10 +270,8 @@ export const AuroraLabControls: React.FC<{
                 data-testid={`aurora-species-${sp.id}`}
                 aria-pressed={active}
                 onClick={() => onChange((s) => ({ ...s, species: sp.id as AuroraSpeciesId }))}
-                className={`border px-2.5 py-2 text-left font-mono text-[10px] tracking-[0.1em] transition-colors ${
-                  active
-                    ? 'border-[#19c4b0] bg-[#19c4b0]/14 text-white'
-                    : 'border-white/12 text-white/65 hover:border-white/30 hover:text-white'
+                className={`cf-tap min-h-[38px] rounded-lg border px-2.5 py-2 text-left text-xs transition-colors ${
+                  active ? activeBlue : idleBtn
                 }`}
               >
                 {sp.label}
@@ -276,24 +279,26 @@ export const AuroraLabControls: React.FC<{
             );
           })}
         </div>
-        <div className="mt-3 border-t border-white/10 pt-2.5">
-          <p className="font-mono text-[10px] tracking-[0.14em] text-[#e69138]">
+        <div className="mt-3 rounded-lg border border-slate-200 bg-slate-50 p-3">
+          <p className="font-mono text-xs font-semibold text-[#b84e05]">
             {activeSpecies.emission}
           </p>
-          <p className="mt-1 font-sans text-xs leading-[1.55] text-white/65">{activeSpecies.desc}</p>
+          <p className="mt-1 text-xs leading-relaxed text-slate-600">{activeSpecies.desc}</p>
         </div>
       </div>
 
-      <div className="border border-white/15 bg-[#100d0a] p-4">
-        <div className="flex items-center justify-between border-b border-white/10 pb-2.5 font-mono text-[10px] tracking-[0.2em] text-white/55">
-          <span>02 / GEOMAGNETIC SPACE WEATHER</span>
-          <span className="text-[#e69138]">KP {settings.kpIndex.toFixed(1)}</span>
+      <div className={cardClass}>
+        <div className="flex items-center justify-between border-b border-slate-200 pb-2.5">
+          <h3 className="font-display text-sm font-bold text-[#0b1220]">Geomagnetic Weather</h3>
+          <span className="font-mono text-xs font-semibold text-[#b84e05]">
+            Kp {settings.kpIndex.toFixed(1)}
+          </span>
         </div>
         <div className="mt-4 space-y-3.5">
           <MiniSlider
             id="aurora-kp"
-            label="KP GEOMAGNETIC INDEX"
-            valueLabel={`KP ${settings.kpIndex.toFixed(1)}`}
+            label="Kp Geomagnetic Index"
+            valueLabel={`Kp ${settings.kpIndex.toFixed(1)}`}
             min={1.0}
             max={9.0}
             step={0.5}
@@ -303,8 +308,8 @@ export const AuroraLabControls: React.FC<{
           />
           <MiniSlider
             id="aurora-wind"
-            label="SOLAR WIND VELOCITY"
-            valueLabel={`${Math.round(settings.solarWind)} KM/S`}
+            label="Solar Wind Speed"
+            valueLabel={`${Math.round(settings.solarWind)} km/s`}
             min={300}
             max={950}
             step={10}
@@ -313,7 +318,7 @@ export const AuroraLabControls: React.FC<{
           />
           <MiniSlider
             id="aurora-red"
-            label="OXYGEN 630NM CRIMSON ALTITUDE"
+            label="Oxygen 630 nm Crimson"
             valueLabel={`${Math.round(settings.oxygenRedMix * 100)}%`}
             min={0}
             max={1}
@@ -323,7 +328,7 @@ export const AuroraLabControls: React.FC<{
           />
           <MiniSlider
             id="aurora-violet"
-            label="NITROGEN 428NM LOWER FRINGE"
+            label="Nitrogen 428 nm Lower Fringe"
             valueLabel={`${Math.round(settings.nitrogenVioletMix * 100)}%`}
             min={0}
             max={1}
@@ -335,15 +340,15 @@ export const AuroraLabControls: React.FC<{
         </div>
       </div>
 
-      <div className="border border-white/15 bg-[#100d0a] p-4">
-        <div className="flex items-center justify-between border-b border-white/10 pb-2.5 font-mono text-[10px] tracking-[0.2em] text-white/55">
-          <span>03 / ARCTIC OBSERVATORY OPTICS</span>
-          <span className="text-[#19c4b0]">NIGHT SKY</span>
+      <div className={cardClass}>
+        <div className="flex items-center justify-between border-b border-slate-200 pb-2.5">
+          <h3 className="font-display text-sm font-bold text-[#0b1220]">Observatory Optics</h3>
+          <span className="text-xs font-medium text-slate-500">Night Sky</span>
         </div>
         <div className="mt-4 space-y-3.5">
           <MiniSlider
             id="aurora-stars"
-            label="STARFIELD EXPOSURE"
+            label="Starfield Exposure"
             valueLabel={`${settings.starExposure.toFixed(2)} EV`}
             min={0.3}
             max={1.6}
@@ -356,13 +361,11 @@ export const AuroraLabControls: React.FC<{
             type="button"
             aria-pressed={settings.showLakeReflection}
             onClick={() => onChange((s) => ({ ...s, showLakeReflection: !s.showLakeReflection }))}
-            className={`w-full border px-2.5 py-1.5 font-mono text-[10px] tracking-[0.14em] ${
-              settings.showLakeReflection
-                ? 'border-[#19c4b0] bg-[#19c4b0]/15 text-[#19c4b0]'
-                : 'border-white/15 text-white/60'
+            className={`cf-tap min-h-[38px] w-full rounded-lg border px-3 py-1.5 text-xs font-semibold ${
+              settings.showLakeReflection ? activeBlue : idleBtn
             }`}
           >
-            FJORD LAKE REFLECTION: {settings.showLakeReflection ? 'ON' : 'OFF'}
+            Fjord Lake Reflection: {settings.showLakeReflection ? 'On' : 'Off'}
           </button>
         </div>
       </div>
@@ -381,10 +384,10 @@ export const LowPolyLabControls: React.FC<{
 
   return (
     <>
-      <div className="border border-white/15 bg-[#100d0a] p-4">
-        <div className="flex items-center justify-between border-b border-white/10 pb-2.5 font-mono text-[10px] tracking-[0.2em] text-white/55">
-          <span>01 / 3D LOW-POLY WORLD</span>
-          <span className="text-[#19c4b0]">THREE.JS WEBGL</span>
+      <div className={cardClass}>
+        <div className="flex items-center justify-between border-b border-slate-200 pb-2.5">
+          <h3 className="font-display text-sm font-bold text-[#0b1220]">3D Low-Poly World</h3>
+          <span className="text-xs font-medium text-slate-500">Three.js WebGL</span>
         </div>
         <div className="mt-3 grid grid-cols-2 gap-2">
           {LOW_POLY_WORLDS.map((w) => {
@@ -396,10 +399,8 @@ export const LowPolyLabControls: React.FC<{
                 data-testid={`lowpoly-world-${w.id}`}
                 aria-pressed={active}
                 onClick={() => onChange((s) => ({ ...s, world: w.id as LowPolyWorldId }))}
-                className={`border px-2.5 py-2 text-left font-mono text-[10px] tracking-[0.11em] ${
-                  active
-                    ? 'border-[#e69138] bg-[#e69138]/15 text-white'
-                    : 'border-white/12 text-white/65 hover:border-white/30 hover:text-white'
+                className={`cf-tap min-h-[38px] rounded-lg border px-2.5 py-2 text-left text-xs ${
+                  active ? activeOrange : idleBtn
                 }`}
               >
                 {w.label}
@@ -407,13 +408,13 @@ export const LowPolyLabControls: React.FC<{
             );
           })}
         </div>
-        <p className="mt-2.5 font-sans text-xs leading-[1.55] text-white/60">{activeWorld.desc}</p>
+        <p className="mt-2.5 text-xs leading-relaxed text-slate-600">{activeWorld.desc}</p>
       </div>
 
-      <div className="border border-white/15 bg-[#100d0a] p-4">
-        <div className="flex items-center justify-between border-b border-white/10 pb-2.5 font-mono text-[10px] tracking-[0.2em] text-white/55">
-          <span>02 / BIOME &amp; MATERIAL FINISH</span>
-          <span className="text-[#e69138]">SHADING</span>
+      <div className={cardClass}>
+        <div className="flex items-center justify-between border-b border-slate-200 pb-2.5">
+          <h3 className="font-display text-sm font-bold text-[#0b1220]">Biome &amp; Finish</h3>
+          <span className="text-xs font-medium text-slate-500">Shading</span>
         </div>
         <div className="mt-3 grid grid-cols-2 gap-2">
           {LOW_POLY_BIOMES.map((b) => {
@@ -424,10 +425,8 @@ export const LowPolyLabControls: React.FC<{
                 type="button"
                 aria-pressed={active}
                 onClick={() => onChange((s) => ({ ...s, biome: b.id as LowPolyBiomeId }))}
-                className={`border px-2.5 py-1.5 font-mono text-[10px] tracking-[0.12em] ${
-                  active
-                    ? 'border-[#19c4b0] bg-[#19c4b0]/14 text-white'
-                    : 'border-white/12 text-white/65 hover:border-white/30'
+                className={`cf-tap min-h-[36px] rounded-lg border px-2.5 py-1.5 text-xs ${
+                  active ? activeBlue : idleBtn
                 }`}
               >
                 {b.label}
@@ -435,7 +434,7 @@ export const LowPolyLabControls: React.FC<{
             );
           })}
         </div>
-        <div className="mt-2.5 grid grid-cols-2 gap-2 border-t border-white/10 pt-2.5">
+        <div className="mt-3 grid grid-cols-2 gap-2 border-t border-slate-200 pt-3">
           {LOW_POLY_FINISHES.map((f) => {
             const active = settings.finish === f.id;
             return (
@@ -444,10 +443,8 @@ export const LowPolyLabControls: React.FC<{
                 type="button"
                 aria-pressed={active}
                 onClick={() => onChange((s) => ({ ...s, finish: f.id as LowPolyFinishId }))}
-                className={`border px-2 py-1.5 font-mono text-[10px] tracking-[0.1em] ${
-                  active
-                    ? 'border-[#e69138] bg-white/[0.08] text-white'
-                    : 'border-white/12 text-white/60 hover:border-white/30'
+                className={`cf-tap min-h-[36px] rounded-lg border px-2 py-1.5 text-xs ${
+                  active ? activeOrange : idleBtn
                 }`}
               >
                 {f.label}
@@ -457,16 +454,18 @@ export const LowPolyLabControls: React.FC<{
         </div>
       </div>
 
-      <div className="border border-white/15 bg-[#100d0a] p-4">
-        <div className="flex items-center justify-between border-b border-white/10 pb-2.5 font-mono text-[10px] tracking-[0.2em] text-white/55">
-          <span>03 / TERRAIN &amp; SEISMIC FRACTURE</span>
-          <span className="text-[#19c4b0]">MESH</span>
+      <div className={cardClass}>
+        <div className="flex items-center justify-between border-b border-slate-200 pb-2.5">
+          <h3 className="font-display text-sm font-bold text-[#0b1220]">
+            Terrain &amp; Fracture
+          </h3>
+          <span className="text-xs font-medium text-slate-500">Mesh</span>
         </div>
         <div className="mt-4 space-y-3.5">
           <MiniSlider
             id="lowpoly-subdiv"
-            label="SUBDIVISION DETAIL"
-            valueLabel={`LVL ${settings.subdivision}`}
+            label="Subdivision Detail"
+            valueLabel={`Level ${settings.subdivision}`}
             min={1}
             max={4}
             step={1}
@@ -475,8 +474,8 @@ export const LowPolyLabControls: React.FC<{
           />
           <MiniSlider
             id="lowpoly-relief"
-            label="MOUNTAIN RELIEF"
-            valueLabel={`${settings.relief.toFixed(2)}X`}
+            label="Mountain Relief"
+            valueLabel={`${settings.relief.toFixed(2)}×`}
             min={0.15}
             max={1.6}
             step={0.05}
@@ -486,7 +485,7 @@ export const LowPolyLabControls: React.FC<{
           />
           <MiniSlider
             id="lowpoly-sea"
-            label="SEA / MAGMA LEVEL"
+            label="Sea / Magma Level"
             valueLabel={settings.seaLevel.toFixed(2)}
             min={-0.25}
             max={0.35}
@@ -497,8 +496,8 @@ export const LowPolyLabControls: React.FC<{
           />
           <MiniSlider
             id="lowpoly-shatter"
-            label="SEISMIC BLAST FORCE"
-            valueLabel={`${settings.shatterForce.toFixed(2)}X`}
+            label="Seismic Blast Force"
+            valueLabel={`${settings.shatterForce.toFixed(2)}×`}
             min={0.25}
             max={2.0}
             step={0.05}
@@ -506,30 +505,26 @@ export const LowPolyLabControls: React.FC<{
             onChange={(v) => onChange((s) => ({ ...s, shatterForce: v }))}
           />
         </div>
-        <div className="mt-4 grid grid-cols-2 gap-2 border-t border-white/10 pt-3">
+        <div className="mt-4 grid grid-cols-2 gap-2 border-t border-slate-200 pt-3">
           <button
             type="button"
             aria-pressed={settings.wireframeOverlay}
             onClick={() => onChange((s) => ({ ...s, wireframeOverlay: !s.wireframeOverlay }))}
-            className={`border px-2 py-1.5 font-mono text-[10px] tracking-[0.12em] ${
-              settings.wireframeOverlay
-                ? 'border-[#e69138] bg-[#e69138]/15 text-[#e69138]'
-                : 'border-white/15 text-white/60'
+            className={`cf-tap min-h-[38px] rounded-lg border px-2 py-1.5 text-xs font-semibold ${
+              settings.wireframeOverlay ? activeOrange : idleBtn
             }`}
           >
-            WIRE OVERLAY
+            Wire Overlay
           </button>
           <button
             type="button"
             aria-pressed={settings.autoOrbit}
             onClick={() => onChange((s) => ({ ...s, autoOrbit: !s.autoOrbit }))}
-            className={`border px-2 py-1.5 font-mono text-[10px] tracking-[0.12em] ${
-              settings.autoOrbit
-                ? 'border-[#19c4b0] bg-[#19c4b0]/15 text-[#19c4b0]'
-                : 'border-white/15 text-white/60'
+            className={`cf-tap min-h-[38px] rounded-lg border px-2 py-1.5 text-xs font-semibold ${
+              settings.autoOrbit ? activeBlue : idleBtn
             }`}
           >
-            AUTO ORBIT
+            Auto Orbit
           </button>
         </div>
       </div>
@@ -549,25 +544,25 @@ export const VoronoiLabControls: React.FC<{
 }> = ({ settings, onChange, uploadName, onUploadClick, onRelaxClick }) => {
   return (
     <>
-      <div className="border border-white/15 bg-[#100d0a] p-4">
-        <div className="flex items-center justify-between border-b border-white/10 pb-2.5 font-mono text-[10px] tracking-[0.2em] text-white/55">
-          <span>01 / IMAGE SAMPLER</span>
-          <span className="text-[#e69138]">GRASSHOPPER 2D</span>
+      <div className={cardClass}>
+        <div className="flex items-center justify-between border-b border-slate-200 pb-2.5">
+          <h3 className="font-display text-sm font-bold text-[#0b1220]">Image Sampler</h3>
+          <span className="text-xs font-medium text-slate-500">Parametric 2D</span>
         </div>
 
         <button
           type="button"
           data-testid="voronoi-upload-btn"
           onClick={onUploadClick}
-          className="mt-3 flex w-full items-center justify-center gap-2 border border-dashed border-[#e69138]/70 bg-[#e69138]/10 px-3 py-2.5 font-mono text-[11px] tracking-[0.14em] text-white transition-colors hover:bg-[#e69138]/20"
+          className="cf-tap mt-3 flex min-h-[42px] w-full items-center justify-center gap-2 rounded-lg border border-dashed border-[#d45d07] bg-orange-50/70 px-3 py-2 text-xs font-semibold text-[#9a3412] transition-colors hover:bg-orange-50"
         >
-          <Upload className="h-3.5 w-3.5 text-[#e69138]" />
+          <Upload className="h-4 w-4 text-[#d45d07]" />
           <span className="truncate">
-            {uploadName ? `IMAGE: ${uploadName}` : 'UPLOAD ANY IMAGE TO VORONOI'}
+            {uploadName ? `Image: ${uploadName}` : 'Upload Image to Voronoi'}
           </span>
         </button>
 
-        <div className="mt-2.5 grid grid-cols-2 gap-2">
+        <div className="mt-3 grid grid-cols-2 gap-2">
           {VORONOI_PRESETS.map((p) => {
             const active = !uploadName && settings.preset === p.id;
             return (
@@ -577,10 +572,8 @@ export const VoronoiLabControls: React.FC<{
                 data-testid={`voronoi-preset-${p.id}`}
                 aria-pressed={active}
                 onClick={() => onChange((s) => ({ ...s, preset: p.id as VoronoiPresetId }))}
-                className={`border px-2.5 py-1.5 text-left font-mono text-[10px] tracking-[0.11em] ${
-                  active
-                    ? 'border-[#19c4b0] bg-[#19c4b0]/14 text-white'
-                    : 'border-white/12 text-white/65 hover:border-white/30'
+                className={`cf-tap min-h-[38px] rounded-lg border px-2.5 py-1.5 text-left text-xs ${
+                  active ? activeBlue : idleBtn
                 }`}
               >
                 {p.label}
@@ -590,13 +583,15 @@ export const VoronoiLabControls: React.FC<{
         </div>
       </div>
 
-      <div className="border border-white/15 bg-[#100d0a] p-4">
-        <div className="flex items-center justify-between border-b border-white/10 pb-2.5 font-mono text-[10px] tracking-[0.2em] text-white/55">
-          <span>02 / CELL ARCHITECTURE &amp; MOTION</span>
-          <span className="text-[#19c4b0]">PARAMETRIC</span>
+      <div className={cardClass}>
+        <div className="flex items-center justify-between border-b border-slate-200 pb-2.5">
+          <h3 className="font-display text-sm font-bold text-[#0b1220]">
+            Cell Style &amp; Motion
+          </h3>
+          <span className="text-xs font-medium text-slate-500">Tessellation</span>
         </div>
 
-        <div className="mt-3 grid grid-cols-2 gap-1.5">
+        <div className="mt-3 grid grid-cols-2 gap-2">
           {VORONOI_STYLES.map((st) => {
             const active = settings.style === st.id;
             return (
@@ -605,10 +600,8 @@ export const VoronoiLabControls: React.FC<{
                 type="button"
                 aria-pressed={active}
                 onClick={() => onChange((s) => ({ ...s, style: st.id as VoronoiStyleId }))}
-                className={`border px-2 py-1.5 font-mono text-[10px] tracking-[0.1em] ${
-                  active
-                    ? 'border-[#e69138] bg-[#e69138]/14 text-white'
-                    : 'border-white/12 text-white/65 hover:border-white/30'
+                className={`cf-tap min-h-[36px] rounded-lg border px-2.5 py-1.5 text-xs ${
+                  active ? activeOrange : idleBtn
                 }`}
               >
                 {st.label}
@@ -617,7 +610,7 @@ export const VoronoiLabControls: React.FC<{
           })}
         </div>
 
-        <div className="mt-2.5 grid grid-cols-2 gap-1.5 border-t border-white/10 pt-2.5">
+        <div className="mt-3 grid grid-cols-2 gap-2 border-t border-slate-200 pt-3">
           {VORONOI_MOTIONS.map((m) => {
             const active = settings.motion === m.id;
             return (
@@ -626,10 +619,8 @@ export const VoronoiLabControls: React.FC<{
                 type="button"
                 aria-pressed={active}
                 onClick={() => onChange((s) => ({ ...s, motion: m.id as VoronoiMotionId }))}
-                className={`border px-2 py-1.5 font-mono text-[10px] tracking-[0.1em] ${
-                  active
-                    ? 'border-[#19c4b0] bg-[#19c4b0]/14 text-white'
-                    : 'border-white/12 text-white/60 hover:border-white/30'
+                className={`cf-tap min-h-[36px] rounded-lg border px-2.5 py-1.5 text-xs ${
+                  active ? activeBlue : idleBtn
                 }`}
               >
                 {m.label}
@@ -638,7 +629,7 @@ export const VoronoiLabControls: React.FC<{
           })}
         </div>
 
-        <div className="mt-2.5 grid grid-cols-3 gap-1.5 border-t border-white/10 pt-2.5">
+        <div className="mt-3 grid grid-cols-3 gap-1.5 border-t border-slate-200 pt-3">
           {VORONOI_PALETTES.map((pal) => {
             const active = settings.palette === pal.id;
             return (
@@ -647,10 +638,8 @@ export const VoronoiLabControls: React.FC<{
                 type="button"
                 aria-pressed={active}
                 onClick={() => onChange((s) => ({ ...s, palette: pal.id as VoronoiPaletteId }))}
-                className={`border px-1.5 py-1.5 font-mono text-[9px] tracking-[0.08em] truncate ${
-                  active
-                    ? 'border-[#e69138] bg-white/[0.08] text-white'
-                    : 'border-white/12 text-white/60 hover:border-white/30'
+                className={`cf-tap min-h-[34px] truncate rounded-lg border px-2 py-1 text-[11px] ${
+                  active ? activeOrange : idleBtn
                 }`}
               >
                 {pal.label}
@@ -660,15 +649,19 @@ export const VoronoiLabControls: React.FC<{
         </div>
       </div>
 
-      <div className="border border-white/15 bg-[#100d0a] p-4">
-        <div className="flex items-center justify-between border-b border-white/10 pb-2.5 font-mono text-[10px] tracking-[0.2em] text-white/55">
-          <span>03 / APERTURE &amp; FILLET SOLVER</span>
-          <span className="text-[#e69138]">{settings.cellCount} CELLS</span>
+      <div className={cardClass}>
+        <div className="flex items-center justify-between border-b border-slate-200 pb-2.5">
+          <h3 className="font-display text-sm font-bold text-[#0b1220]">
+            Aperture &amp; Fillet Solver
+          </h3>
+          <span className="font-mono text-xs font-semibold text-[#b84e05]">
+            {settings.cellCount} cells
+          </span>
         </div>
         <div className="mt-4 space-y-3.5">
           <MiniSlider
             id="voronoi-cells"
-            label="CELL DENSITY"
+            label="Cell Density"
             valueLabel={`${settings.cellCount}`}
             min={70}
             max={400}
@@ -679,7 +672,7 @@ export const VoronoiLabControls: React.FC<{
           />
           <MiniSlider
             id="voronoi-fillet"
-            label="CORNER FILLET RADIUS"
+            label="Corner Fillet Radius"
             valueLabel={`${Math.round(settings.filletRadius * 100)}%`}
             min={0}
             max={0.46}
@@ -689,7 +682,7 @@ export const VoronoiLabControls: React.FC<{
           />
           <MiniSlider
             id="voronoi-contrast"
-            label="LUMINANCE APERTURE CONTRAST"
+            label="Luminance Contrast"
             valueLabel={`${Math.round(settings.apertureContrast * 100)}%`}
             min={0.15}
             max={1.0}
@@ -700,7 +693,7 @@ export const VoronoiLabControls: React.FC<{
           />
           <MiniSlider
             id="voronoi-gap"
-            label="CELL RIB GAP"
+            label="Cell Rib Gap"
             valueLabel={`${Math.round(settings.gapWidth * 100)}%`}
             min={0.02}
             max={0.26}
@@ -710,8 +703,8 @@ export const VoronoiLabControls: React.FC<{
           />
           <MiniSlider
             id="voronoi-speed"
-            label="MOTION TEMPO"
-            valueLabel={`${settings.motionSpeed.toFixed(2)}X`}
+            label="Motion Tempo"
+            valueLabel={`${settings.motionSpeed.toFixed(2)}×`}
             min={0}
             max={2.0}
             step={0.05}
@@ -721,50 +714,44 @@ export const VoronoiLabControls: React.FC<{
           />
         </div>
 
-        <div className="mt-4 grid grid-cols-2 gap-2 border-t border-white/10 pt-3">
+        <div className="mt-4 grid grid-cols-2 gap-2 border-t border-slate-200 pt-3">
           <button
             type="button"
             onClick={onRelaxClick}
-            className="inline-flex items-center justify-center gap-1.5 border border-[#19c4b0]/65 bg-[#19c4b0]/12 px-2 py-1.5 font-mono text-[10px] tracking-[0.12em] text-white hover:bg-[#19c4b0]/22"
+            className="cf-btn-secondary inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-[#0051c3]"
           >
-            <Sparkles className="h-3 w-3 text-[#19c4b0]" />
-            <span>LLOYD RELAX</span>
+            <RefreshCw className="h-3.5 w-3.5" />
+            <span>Lloyd Relax</span>
           </button>
           <button
             type="button"
             aria-pressed={settings.invertLuminance}
             onClick={() => onChange((s) => ({ ...s, invertLuminance: !s.invertLuminance }))}
-            className={`border px-2 py-1.5 font-mono text-[10px] tracking-[0.12em] ${
-              settings.invertLuminance
-                ? 'border-[#e69138] bg-[#e69138]/15 text-[#e69138]'
-                : 'border-white/15 text-white/60'
+            className={`cf-tap min-h-[38px] rounded-lg border px-2 py-1.5 text-xs font-semibold ${
+              settings.invertLuminance ? activeOrange : idleBtn
             }`}
           >
-            INVERT TONE
+            Invert Tone
           </button>
           <button
             type="button"
             aria-pressed={settings.showNodes}
             onClick={() => onChange((s) => ({ ...s, showNodes: !s.showNodes }))}
-            className={`border px-2 py-1.5 font-mono text-[10px] tracking-[0.12em] ${
-              settings.showNodes
-                ? 'border-[#19c4b0] bg-[#19c4b0]/15 text-[#19c4b0]'
-                : 'border-white/15 text-white/60'
+            className={`cf-tap min-h-[38px] rounded-lg border px-2 py-1.5 text-xs font-semibold ${
+              settings.showNodes ? activeBlue : idleBtn
             }`}
           >
-            SEED NODES
+            Seed Nodes
           </button>
           <button
             type="button"
             aria-pressed={settings.showSourceUnderlay}
             onClick={() => onChange((s) => ({ ...s, showSourceUnderlay: !s.showSourceUnderlay }))}
-            className={`border px-2 py-1.5 font-mono text-[10px] tracking-[0.12em] ${
-              settings.showSourceUnderlay
-                ? 'border-[#e69138] bg-[#e69138]/15 text-[#e69138]'
-                : 'border-white/15 text-white/60'
+            className={`cf-tap min-h-[38px] rounded-lg border px-2 py-1.5 text-xs font-semibold ${
+              settings.showSourceUnderlay ? activeOrange : idleBtn
             }`}
           >
-            IMAGE UNDERLAY
+            Image Underlay
           </button>
         </div>
       </div>

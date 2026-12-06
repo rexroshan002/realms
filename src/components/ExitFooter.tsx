@@ -1,5 +1,6 @@
-import React, { useRef } from 'react';
-import { ArrowUp } from 'lucide-react';
+import React from 'react';
+import { ArrowRight, ArrowUp } from 'lucide-react';
+import { AeoFaqSection } from './AeoFaqSection';
 
 interface ExitFooterProps {
   onReturnToSurface: () => void;
@@ -7,150 +8,209 @@ interface ExitFooterProps {
   reducedMotion: boolean;
 }
 
+const ARCHITECTURE_PILLARS = [
+  {
+    num: '01',
+    title: 'Clear visual hierarchy',
+    body: 'Every workbench separates the live canvas from structured parameter groups so you can adjust physics without losing sight of the simulation.',
+  },
+  {
+    num: '02',
+    title: 'Real-time 2D & 3D engines',
+    body: 'Navier-Stokes fluid grids, Gray-Scott morphogenesis PDEs, Voronoi clipping, and orthographic Three.js scenes run natively in the browser.',
+  },
+  {
+    num: '03',
+    title: 'Tactile micro-interactions',
+    body: 'Fast 150ms hover elevation, tactile press feedback, high-contrast keyboard focus rings, and smooth easing make every control feel responsive.',
+  },
+  {
+    num: '04',
+    title: 'Readable editorial typography',
+    body: 'Balanced display headings, 60 to 75 character prose lines, tabular numeric telemetry, and WCAG AA contrast keep dense tools effortless to scan.',
+  },
+];
+
 export const ExitFooter: React.FC<ExitFooterProps> = ({
   onReturnToSurface,
   onNavigateTarget,
-  reducedMotion,
 }) => {
-  const ctaRef = useRef<HTMLButtonElement | null>(null);
-
-  const handleMove = (e: React.MouseEvent<HTMLButtonElement>) => {
-    if (reducedMotion || !ctaRef.current) return;
-    const rect = ctaRef.current.getBoundingClientRect();
-    const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.2;
-    const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.2;
-    ctaRef.current.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
-  };
-
-  const handleLeave = () => {
-    if (ctaRef.current) {
-      ctaRef.current.style.transform = 'translate3d(0, 0, 0)';
-    }
-  };
-
   return (
     <>
-      {/* Editorial About / Manifesto Band */}
+      {/* Clean Architecture & Usability Pillars Section */}
+      <section
+        id="principles"
+        aria-labelledby="principles-heading"
+        className="border-b border-slate-200 bg-white py-20 lg:py-24"
+      >
+        <div className="mx-auto max-w-[1280px] px-6 md:px-8">
+          <div className="max-w-[66ch]">
+            <p className="text-sm font-semibold text-[#d45d07]">Platform Architecture</p>
+            <h2
+              id="principles-heading"
+              className="mt-2 font-display text-[clamp(1.875rem,3vw,2.5rem)] font-extrabold leading-[1.14] tracking-[-0.028em] text-[#0b1220]"
+            >
+              Designed for speed, clarity, and direct manipulation.
+            </h2>
+            <p className="mt-3 text-base leading-[1.65] text-slate-600">
+              Complex generative systems become approachable when layout grids, spacing, contrast,
+              and motion follow strict engineering discipline.
+            </p>
+          </div>
+
+          <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {ARCHITECTURE_PILLARS.map((pillar) => (
+              <div key={pillar.num} className="border-t border-slate-200 pt-5">
+                <span className="font-mono text-xs font-medium text-[#d45d07] tabular-nums">
+                  {pillar.num}
+                </span>
+                <h3 className="mt-2.5 font-display text-base font-bold leading-[1.3] text-[#0b1220]">
+                  {pillar.title}
+                </h3>
+                <p className="mt-2 text-sm leading-[1.65] text-slate-600">{pillar.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* AEO Questions & Technical Reference Section */}
+      <AeoFaqSection />
+
+      {/* About Section with Asymmetric 12-Column Grid */}
       <section
         id="about"
         aria-labelledby="about-heading"
-        className="relative border-t border-white/10 py-24 md:py-32"
+        className="border-b border-slate-200 bg-[#f8fafc] py-20 lg:py-24"
       >
-        <div className="mx-auto max-w-[1380px] px-6 md:px-10 lg:px-16 xl:px-24">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
-            <div>
-              <p className="font-mono text-xs tracking-[0.24em] text-[#19c4b0]">
-                ABOUT THE ARCHIVE
-              </p>
+        <div className="mx-auto max-w-[1280px] px-6 md:px-8">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <p className="text-sm font-semibold text-[#d45d07]">About REALMS</p>
               <h2
                 id="about-heading"
-                className="mt-4 font-display text-[clamp(3rem,5.5vw,5.2rem)] font-black uppercase leading-[0.86] tracking-[-0.02em] text-[#f5f2ed]"
+                className="mt-2 font-display text-[clamp(1.875rem,3vw,2.5rem)] font-extrabold leading-[1.14] tracking-[-0.028em] text-[#0b1220]"
               >
-                CAVE ARCHITECTURE MEETS COMPUTATIONAL CRAFT.
+                Twenty interactive laboratories in one unified workspace.
               </h2>
+              <p className="mt-4 max-w-[66ch] text-base leading-[1.65] text-slate-600">
+                REALMS brings together twenty foundational generative art and physics disciplines—from
+                218 reactive chemicals and articulated fish schools to double-slit wave tanks,
+                Physarum slime mold networks, and interactive 3D paper folding—so students,
+                designers, and engineers can test real parameters live.
+              </p>
             </div>
 
-            <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
-              <div className="border-t border-white/12 pt-5">
-                <span className="font-mono text-[11px] tracking-[0.2em] text-[#e69138]">
-                  01 · CURATORIAL RIGOR
-                </span>
-                <p className="mt-3 font-sans text-[15px] leading-[1.68] text-white/80">
-                  REALMS® catalogs twenty foundational visual languages of generative art—from
-                  fluid ink advection and optical symmetry to emergent biological transport networks.
-                </p>
-              </div>
-              <div className="border-t border-white/12 pt-5">
-                <span className="font-mono text-[11px] tracking-[0.2em] text-[#19c4b0]">
-                  02 · ENGINEERED MOTION
-                </span>
-                <p className="mt-3 font-sans text-[15px] leading-[1.68] text-white/80">
-                  Built with DOM-first typography, GSAP ScrollTrigger choreography, Lenis inertia,
-                  and a real-time 2D Canvas playground designed for creative technologists.
-                </p>
-              </div>
+            <div className="flex flex-col items-start gap-4 lg:col-span-5 lg:items-end">
+              <button
+                type="button"
+                onClick={() => onNavigateTarget('#experiments')}
+                className="cf-btn-primary group inline-flex items-center gap-2 rounded-lg px-6 py-3 text-[15px] font-semibold whitespace-nowrap shrink-0"
+              >
+                <span>Start Experimenting</span>
+                <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-1" />
+              </button>
+              <p className="text-xs text-slate-500">
+                All 20 modules run locally in your browser with instant reset and PNG export.
+              </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Atmospheric Exit Footer: Darkness -> Warm Ascent Horizon */}
-      <footer
-        aria-label="Expedition exit"
-        className="relative overflow-hidden border-t border-white/12 bg-[#0c0a08] pb-14 pt-28 md:pt-36"
-      >
-        {/* Atmospheric transition from abyssal darkness toward warm torchlight horizon */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-[78%]"
-          style={{
-            background:
-              'radial-gradient(ellipse 85% 65% at 50% 108%, rgba(230,145,56,0.32) 0%, rgba(25,196,176,0.10) 42%, transparent 72%)',
-          }}
-        />
-
-        <div className="relative z-10 mx-auto max-w-[1380px] px-6 md:px-10 lg:px-16 xl:px-24">
-          <div className="flex flex-col items-start justify-between gap-10 lg:flex-row lg:items-end">
-            <div>
-              <p className="font-mono text-xs tracking-[0.26em] text-[#e69138] tabular-nums">
-                FINAL DEPTH READING · -2000M
-              </p>
-              <h2 className="mt-5 max-w-[780px] font-display text-[clamp(3.8rem,9vw,8.8rem)] font-black uppercase leading-[0.84] tracking-[-0.025em] text-[#f5f2ed] text-balance">
-                YOU HAVE REACHED THE UNKNOWN.
-              </h2>
-              <p className="mt-6 max-w-[440px] font-sans text-[16px] leading-[1.65] text-white/85">
-                Twenty dimensions explored. Infinite possibilities remain.
-              </p>
-            </div>
-
-            <button
-              ref={ctaRef}
-              type="button"
-              onClick={onReturnToSurface}
-              onMouseMove={handleMove}
-              onMouseLeave={handleLeave}
-              className="liquid-glass liquid-glass-shine inline-flex items-center gap-3 border border-[#e69138]/70 px-7 py-4 font-mono text-xs tracking-[0.24em] text-[#f5f2ed] transition-[transform,border-color,background-color] duration-200 hover:border-[#e69138] hover:bg-[#e69138]/15 whitespace-nowrap shrink-0"
-              data-cursor="expand"
-            >
-              <span>RETURN TO SURFACE</span>
-              <ArrowUp className="h-4 w-4 text-[#e69138]" />
-            </button>
-          </div>
-
-          {/* Bottom Minimal Navigation & Credits */}
-          <div className="mt-20 flex flex-col items-start justify-between gap-6 border-t border-white/15 pt-8 font-mono text-[11px] tracking-[0.2em] text-white/55 sm:flex-row sm:items-center">
-            <div className="flex items-center gap-6">
-              <span className="font-display text-lg font-black tracking-[0.08em] text-[#f5f2ed]">
-                REALMS®
-              </span>
-              <span className="tabular-nums">-2000M / ABYSSAL FLOOR</span>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-6">
-              <button
-                type="button"
-                onClick={() => onNavigateTarget('#chapter-01')}
-                className="transition-colors hover:text-white"
+      {/* Quiet Cloudflare-Style Footer */}
+      <footer aria-label="Site footer" className="bg-white py-12">
+        <div className="mx-auto max-w-[1280px] px-6 md:px-8">
+          <div className="flex flex-col items-start justify-between gap-6 border-b border-slate-200 pb-8 sm:flex-row sm:items-center">
+            <div className="flex items-center gap-2.5">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                className="h-5 w-5 text-[#f38020]"
+                fill="none"
               >
-                EXPLORE
-              </button>
+                <rect x="2" y="2" width="9" height="9" rx="2" fill="currentColor" />
+                <rect x="13" y="2" width="9" height="9" rx="2" fill="currentColor" fillOpacity="0.35" />
+                <rect x="2" y="13" width="9" height="9" rx="2" fill="currentColor" fillOpacity="0.35" />
+                <rect x="13" y="13" width="9" height="9" rx="2" fill="#0b1220" />
+              </svg>
+              <span className="font-display text-base font-extrabold tracking-[-0.03em] text-[#0b1220]">
+                REALMS
+              </span>
+            </div>
+
+            <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-6 text-sm text-slate-600">
               <button
                 type="button"
                 onClick={() => onNavigateTarget('#experiments')}
-                className="transition-colors hover:text-white"
+                className="transition-colors duration-150 hover:text-[#0b1220]"
               >
-                EXPERIMENTS
+                Interactive Lab
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigateTarget('#dimensions')}
+                className="transition-colors duration-150 hover:text-[#0b1220]"
+              >
+                Dimensions
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigateTarget('#principles')}
+                className="transition-colors duration-150 hover:text-[#0b1220]"
+              >
+                Architecture
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigateTarget('#faq')}
+                className="transition-colors duration-150 hover:text-[#0b1220]"
+              >
+                FAQ
               </button>
               <button
                 type="button"
                 onClick={() => onNavigateTarget('#about')}
-                className="transition-colors hover:text-white"
+                className="transition-colors duration-150 hover:text-[#0b1220]"
               >
-                ABOUT
+                About
               </button>
-            </div>
+            </nav>
 
-            <span className="text-white/40">ART DIRECTION · GENERATIVE LAB EDITION</span>
+            <button
+              type="button"
+              onClick={onReturnToSurface}
+              className="cf-btn-secondary group inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold whitespace-nowrap shrink-0"
+            >
+              <span>Back to top</span>
+              <ArrowUp className="h-3.5 w-3.5 transition-transform duration-150 group-hover:-translate-y-0.5" />
+            </button>
+          </div>
+
+          <div className="mt-6 flex flex-col items-start justify-between gap-3 text-xs text-slate-500 sm:flex-row sm:items-center">
+            <span>REALMS Generative Physics &amp; Art Laboratory</span>
+            <div className="flex flex-wrap items-center gap-4">
+              <span className="tabular-nums">20 Interactive Modules · 2D Canvas &amp; Three.js</span>
+              <span aria-hidden="true" className="text-slate-300">|</span>
+              <a
+                href="/sitemap.xml"
+                className="underline-offset-2 transition-colors hover:text-[#0b1220] hover:underline"
+              >
+                Sitemap
+              </a>
+              <a
+                href="/llms.txt"
+                className="underline-offset-2 transition-colors hover:text-[#0b1220] hover:underline"
+              >
+                LLMs.txt
+              </a>
+              <a
+                href="/robots.txt"
+                className="underline-offset-2 transition-colors hover:text-[#0b1220] hover:underline"
+              >
+                Robots.txt
+              </a>
+            </div>
           </div>
         </div>
       </footer>

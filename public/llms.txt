@@ -1,0 +1,36 @@
+# REALMS®
+
+> Explore 20 interactive physics, chemistry, optics, and 3D generative laboratories in your browser—with 218 chemicals, live telemetry, and guided experiments.
+
+## Core Capabilities
+- **20 Live Laboratories**: Real-time 2D HTML5 Canvas and Three.js WebGL physics, chemistry, optics, geometry, and biology engines running 100% client-side.
+- **218 Chemical Compounds**: Interactive fluid advection and chemical reaction engine in Lab 01 (Ink) with a searchable Chemical Index drawer.
+- **60 Guided Experiments & 80 Live Instruments**: Research-grade presets and quantitative readouts benchmarked against NASA JPL, NOAA SWPC, MIT CSAIL, PhET, Woods Hole, and the Santa Fe Institute.
+- **Interactive Cards & Behavior Videos**: Every catalog card supports direct touch/drag previews, 9-second choreographed behavior reels, and step-by-step User Guides.
+
+## All 20 Laboratories
+- [01 Ink](https://ais-pre-ifp77hu2r7ua7oxboosayq-191352478492.asia-southeast1.run.app/?lab=ink): Organic ink diffusion, fluid pigment movement, and expressive black-and-white compositions. Formula: NaHCO₃ + CH₃COOH → CO₂↑. Benchmark: NIST Aqueous.
+- [02 Matrix Rain](https://ais-pre-ifp77hu2r7ua7oxboosayq-191352478492.asia-southeast1.run.app/?lab=matrix-rain): Cascading digital glyphs, cryptic data streams, and computational atmospheres. Formula: H = −Σ pᵢ log₂ pᵢ. Benchmark: Bell Labs.
+- [03 Chrome](https://ais-pre-ifp77hu2r7ua7oxboosayq-191352478492.asia-southeast1.run.app/?lab=chrome): Reflective metallic surfaces, liquid chrome, and futuristic material explorations. Formula: GaInSn · Fe₃O₄. Benchmark: NASA Glenn.
+- [04 Wireframe](https://ais-pre-ifp77hu2r7ua7oxboosayq-191352478492.asia-southeast1.run.app/?lab=wireframe): Minimal geometric structures, architectural grids, and skeletal 3D-inspired forms. Formula: G = √(Gₓ² + Gᵧ²). Benchmark: NASA JPL.
+- [05 Stained Glass](https://ais-pre-ifp77hu2r7ua7oxboosayq-191352478492.asia-southeast1.run.app/?lab=stained-glass): Translucent colored geometry, fragmented light, and intricate glass-like compositions. Formula: SiO₂ + CoO / Au⁰. Benchmark: Corning Lab.
+- [06 Boids](https://ais-pre-ifp77hu2r7ua7oxboosayq-191352478492.asia-southeast1.run.app/?lab=boids): Emergent movement through flocking particles and collective behavioral systems. Formula: aᵢ = wₛF_sep + wₐF_align + w_cF_coh. Benchmark: Woods Hole.
+- [07 Aurora](https://ais-pre-ifp77hu2r7ua7oxboosayq-191352478492.asia-southeast1.run.app/?lab=aurora): Atmospheric flowing light, luminous gradients, and ethereal color transitions. Formula: O* 557.7 nm · N₂⁺. Benchmark: NOAA SWPC.
+- [08 Low Poly](https://ais-pre-ifp77hu2r7ua7oxboosayq-191352478492.asia-southeast1.run.app/?lab=low-poly): Faceted geometry, angular surfaces, and sculptural polygonal compositions. Formula: n̂ = normalize((v₁−v₀)×(v₂−v₀)). Benchmark: USGS / ETH.
+- [09 Origami](https://ais-pre-ifp77hu2r7ua7oxboosayq-191352478492.asia-southeast1.run.app/?lab=origami): Folded geometric surfaces, paper-inspired structures, and sharp dimensional forms. Formula: Σ α₂ᵢ = Σ α₂ᵢ₊₁ = 180°. Benchmark: NASA / MIT.
+- [10 Voronoi](https://ais-pre-ifp77hu2r7ua7oxboosayq-191352478492.asia-southeast1.run.app/?lab=voronoi): Organic cellular divisions, irregular geometric networks, and fragmented structures. Formula: V(pᵢ) = {x : ‖x−pᵢ‖ ≤ ‖x−pⱼ‖}. Benchmark: ETH Zürich.
+- [11 Kaleidoscope](https://ais-pre-ifp77hu2r7ua7oxboosayq-191352478492.asia-southeast1.run.app/?lab=kaleidoscope): Symmetrical patterns, mirrored geometry, and evolving optical compositions. Formula: Dₙ = ⟨r, s | rⁿ = s² = 1⟩. Benchmark: NIST Optics.
+- [12 Spirograph](https://ais-pre-ifp77hu2r7ua7oxboosayq-191352478492.asia-southeast1.run.app/?lab=spirograph): Mathematical curves, intricate rotational patterns, and precise geometric repetition. Formula: Petals = R / gcd(R, r). Benchmark: Guilloché Lab.
+- [13 Fireworks](https://ais-pre-ifp77hu2r7ua7oxboosayq-191352478492.asia-southeast1.run.app/?lab=fireworks): Explosive particle formations, luminous trails, and celebratory kinetic compositions. Formula: Sr²⁺ · Ba²⁺ · Cu²⁺ → hν. Benchmark: NIST Spectra.
+- [14 Smoke](https://ais-pre-ifp77hu2r7ua7oxboosayq-191352478492.asia-southeast1.run.app/?lab=smoke): Volumetric-inspired organic forms, drifting particles, and atmospheric movement. Formula: CₓHᵧ + O₂ → C(s) + CO₂. Benchmark: NASA Langley.
+- [15 Isometric City](https://ais-pre-ifp77hu2r7ua7oxboosayq-191352478492.asia-southeast1.run.app/?lab=isometric-city): Modular architectural landscapes, miniature urban systems, and geometric city structures. Formula: P_iso = R_x(35.26°) · R_y(45°). Benchmark: MIT CitySci.
+- [16 Reaction Diffusion](https://ais-pre-ifp77hu2r7ua7oxboosayq-191352478492.asia-southeast1.run.app/?lab=reaction-diffusion): Organic pattern formation inspired by chemical reactions and natural systems. Formula: U + 2V → 3V. Benchmark: Santa Fe Inst..
+- [17 Water Ripples](https://ais-pre-ifp77hu2r7ua7oxboosayq-191352478492.asia-southeast1.run.app/?lab=water-ripples): Concentric wave patterns, liquid distortion, and fluid surface interactions. Formula: H₂O · ∂²h/∂t² = c²∇²h. Benchmark: MIT Optics.
+- [18 Slime Mold](https://ais-pre-ifp77hu2r7ua7oxboosayq-191352478492.asia-southeast1.run.app/?lab=slime-mold): Organic branching networks, adaptive structures, and nature-inspired computational patterns. Formula: cAMP / ATP → Chemotaxis. Benchmark: Hokkaido Bio.
+- [19 Starfield Warp](https://ais-pre-ifp77hu2r7ua7oxboosayq-191352478492.asia-southeast1.run.app/?lab=starfield-warp): Deep-space particles, high-speed motion, and cinematic cosmic perspectives. Formula: γ = 1 / √(1 − β²) · β = v/c. Benchmark: NASA JPL.
+- [20 Infinite Tunnel](https://ais-pre-ifp77hu2r7ua7oxboosayq-191352478492.asia-southeast1.run.app/?lab=infinite-tunnel): Repeating geometric structures, recursive depth, and hypnotic infinite-perspective compositions. Formula: ds² = −c²dt² + dl² + (b₀² + l²)dΩ². Benchmark: Caltech / CERN.
+
+## Machine-Readable Resources
+- [XML Sitemap](https://ais-pre-ifp77hu2r7ua7oxboosayq-191352478492.asia-southeast1.run.app/sitemap.xml)
+- [Full Technical Index (llms-full.txt)](https://ais-pre-ifp77hu2r7ua7oxboosayq-191352478492.asia-southeast1.run.app/llms-full.txt)
+- [Crawler Policy (robots.txt)](https://ais-pre-ifp77hu2r7ua7oxboosayq-191352478492.asia-southeast1.run.app/robots.txt)

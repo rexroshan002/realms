@@ -1,0 +1,17 @@
+{
+  "name": "REALMS® — Immersive Digital Realms",
+  "short_name": "REALMS",
+  "description": "Explore 20 interactive physics, chemistry, optics, and 3D generative laboratories in your browser—with 218 chemicals, live telemetry, and guided experiments.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

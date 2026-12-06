@@ -23,11 +23,11 @@ interface OrigamiLabControlsProps {
 type OrigamiTabId = 'teach' | 'paper' | 'print' | 'geometry' | 'studio';
 
 const TABS: readonly { id: OrigamiTabId; label: string; count: number }[] = [
-  { id: 'teach', label: 'TEACH', count: 6 },
-  { id: 'paper', label: 'PAPER', count: 7 },
-  { id: 'print', label: 'PRINT', count: 6 },
-  { id: 'geometry', label: 'FOLDING', count: 6 },
-  { id: 'studio', label: 'STUDIO', count: 5 },
+  { id: 'teach', label: 'Teach', count: 6 },
+  { id: 'paper', label: 'Paper', count: 7 },
+  { id: 'print', label: 'Print', count: 6 },
+  { id: 'geometry', label: 'Folding', count: 6 },
+  { id: 'studio', label: 'Studio', count: 5 },
 ];
 
 const RangeControl: React.FC<{
@@ -42,11 +42,15 @@ const RangeControl: React.FC<{
   onChange: (v: number) => void;
 }> = ({ id, label, valueText, min, max, step, value, accent = 'amber', onChange }) => (
   <div>
-    <div className="flex items-center justify-between font-mono text-[10px] tracking-[0.14em]">
-      <label htmlFor={id} className="text-white/65">
+    <div className="flex items-center justify-between gap-2 text-xs">
+      <label htmlFor={id} className="font-medium text-slate-700">
         {label}
       </label>
-      <span className={accent === 'teal' ? 'text-[#19c4b0] tabular-nums' : 'text-[#e69138] tabular-nums'}>
+      <span
+        className={`font-mono text-xs font-semibold tabular-nums ${
+          accent === 'teal' ? 'text-[#0051c3]' : 'text-[#b84e05]'
+        }`}
+      >
         {valueText}
       </span>
     </div>
@@ -58,7 +62,7 @@ const RangeControl: React.FC<{
       step={step}
       value={value}
       onChange={(e) => onChange(parseFloat(e.target.value))}
-      className="lab-slider mt-1.5"
+      className="lab-slider mt-2"
     />
   </div>
 );
@@ -68,19 +72,19 @@ const ToggleControl: React.FC<{
   checked: boolean;
   onToggle: () => void;
 }> = ({ label, checked, onToggle }) => (
-  <div className="flex items-center justify-between border border-white/10 bg-white/[0.02] px-2.5 py-2">
-    <span className="font-mono text-[10px] tracking-[0.12em] text-white/75">{label}</span>
+  <div className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-slate-50/75 px-3 py-2">
+    <span className="text-xs font-medium text-slate-700">{label}</span>
     <button
       type="button"
       aria-pressed={checked}
       onClick={onToggle}
-      className={`border px-2.5 py-0.5 font-mono text-[9px] tracking-[0.16em] ${
+      className={`cf-tap min-h-[32px] rounded-md border px-3 py-1 text-xs font-semibold transition-colors ${
         checked
-          ? 'border-[#19c4b0] bg-[#19c4b0]/18 text-[#19c4b0]'
-          : 'border-white/20 text-white/55 hover:border-white/40'
+          ? 'border-[#0051c3] bg-blue-50 text-[#0051c3]'
+          : 'border-slate-300 bg-white text-slate-600 hover:bg-slate-100'
       }`}
     >
-      {checked ? 'ON' : 'OFF'}
+      {checked ? 'On' : 'Off'}
     </button>
   </div>
 );
@@ -98,22 +102,33 @@ export const OrigamiLabControls: React.FC<OrigamiLabControlsProps> = ({
     <div
       data-testid="origami-controls-root"
       className={
-        isFullscreen
-          ? 'grid grid-cols-1 gap-4 lg:grid-cols-3'
-          : 'flex flex-col gap-3'
+        isFullscreen ? 'grid grid-cols-1 gap-4 lg:grid-cols-3' : 'flex flex-col gap-3'
       }
     >
-      {/* Always-accessible Teacher Step Header + 5-Tab Paper Craft Switcher (30 Controls Total) */}
-      <div className={`border border-white/15 bg-[#100d0a] p-4 ${isFullscreen ? 'lg:col-span-3' : ''}`}>
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2.5 font-mono text-[10px] tracking-[0.18em]">
-          <span className="text-white/60">ORIGAMI TEACHER WORKBENCH</span>
-          <span data-testid="origami-control-count" className="text-[#19c4b0] tabular-nums">
-            {ORIGAMI_CONTROL_COUNT} PAPER CONTROLS · {settings.sheetCount} SHEET{settings.sheetCount > 1 ? 'S' : ''}
+      <div
+        className={`rounded-xl border border-slate-200 bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)] ${
+          isFullscreen ? 'lg:col-span-3' : ''
+        }`}
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2.5">
+          <h3 className="font-display text-sm font-bold text-[#0b1220]">
+            Origami Teacher Workbench
+          </h3>
+          <span
+            data-testid="origami-control-count"
+            className="font-mono text-xs font-semibold text-[#0051c3] tabular-nums"
+          >
+            {ORIGAMI_CONTROL_COUNT} Controls · {settings.sheetCount} Sheet
+            {settings.sheetCount > 1 ? 's' : ''}
           </span>
         </div>
 
         {/* 5 Paper-Craft Control Tabs */}
-        <div className="mt-3 grid grid-cols-5 gap-1" role="tablist" aria-label="Origami control categories">
+        <div
+          className="mt-3 grid grid-cols-5 gap-1.5"
+          role="tablist"
+          aria-label="Origami control categories"
+        >
           {TABS.map((t) => {
             const active = activeTab === t.id;
             return (
@@ -124,10 +139,10 @@ export const OrigamiLabControls: React.FC<OrigamiLabControlsProps> = ({
                 data-testid={`origami-tab-${t.id}`}
                 aria-selected={active}
                 onClick={() => setActiveTab(t.id)}
-                className={`border py-1.5 font-mono text-[9px] tracking-[0.12em] transition-colors ${
+                className={`cf-tap min-h-[36px] rounded-lg border py-1.5 text-[11px] font-semibold transition-colors ${
                   active
-                    ? 'border-[#e69138] bg-[#e69138]/16 text-white'
-                    : 'border-white/12 text-white/60 hover:border-white/35 hover:text-white'
+                    ? 'border-[#d45d07] bg-orange-50 text-[#9a3412]'
+                    : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50 hover:text-[#0b1220]'
                 }`}
               >
                 {t.label} ({t.count})
@@ -138,13 +153,12 @@ export const OrigamiLabControls: React.FC<OrigamiLabControlsProps> = ({
 
         {/* GROUP 1: TEACH & PLAYBACK (6 CONTROLS) */}
         {(activeTab === 'teach' || isFullscreen) && (
-          <div className="mt-4 space-y-3 border-t border-white/10 pt-3">
-            <div className="font-mono text-[9px] tracking-[0.16em] text-[#e69138]">
-              01. LESSONS &amp; FOLD TEACHING (6 CONTROLS)
+          <div className="mt-4 space-y-3.5 border-t border-slate-200 pt-3.5">
+            <div className="text-xs font-bold text-[#d45d07]">
+              Lessons &amp; Fold Teaching (6 Controls)
             </div>
 
-            {/* 1. Lesson Selector (1 to 5 sheets) */}
-            <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
               {ORIGAMI_LESSONS.map((item) => {
                 const active = settings.lessonId === item.id;
                 return (
@@ -162,24 +176,23 @@ export const OrigamiLabControls: React.FC<OrigamiLabControlsProps> = ({
                         autoTeach: false,
                       }))
                     }
-                    className={`border px-2 py-1.5 text-left font-mono transition-colors ${
+                    className={`cf-tap min-h-[44px] rounded-lg border px-2.5 py-2 text-left transition-colors ${
                       active
-                        ? 'border-[#19c4b0] bg-[#19c4b0]/15 text-white'
-                        : 'border-white/12 text-white/70 hover:border-white/35 hover:text-white'
+                        ? 'border-[#0051c3] bg-blue-50 text-[#0b1220]'
+                        : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50'
                     }`}
                   >
-                    <div className="truncate text-[10px]">{item.label}</div>
-                    <div className="truncate text-[9px] text-white/45">{item.japaneseName}</div>
+                    <div className="truncate text-xs font-semibold">{item.label}</div>
+                    <div className="truncate text-[11px] text-slate-500">{item.japaneseName}</div>
                   </button>
                 );
               })}
             </div>
 
-            {/* 2. Sheet Count (1 to 5 sheets) */}
             <RangeControl
               id="origami-sheets"
-              label="2. PAPER SHEETS (1 – 5 MAX)"
-              valueText={`${settings.sheetCount} SHEET${settings.sheetCount > 1 ? 'S' : ''}`}
+              label="2. Paper Sheets (1 – 5 max)"
+              valueText={`${settings.sheetCount} sheet${settings.sheetCount > 1 ? 's' : ''}`}
               min={1}
               max={5}
               step={1}
@@ -188,15 +201,14 @@ export const OrigamiLabControls: React.FC<OrigamiLabControlsProps> = ({
               onChange={(v) => onChange((s) => ({ ...s, sheetCount: Math.round(v) }))}
             />
 
-            {/* 3. Step Chips */}
             <div>
-              <div className="flex items-center justify-between font-mono text-[10px] text-white/60">
-                <span>3. LESSON STEPS</span>
-                <span className="text-[#e69138]">
-                  STEP {settings.currentStep + 1} OF {lesson.steps.length}
+              <div className="flex items-center justify-between text-xs">
+                <span className="font-medium text-slate-700">3. Lesson Steps</span>
+                <span className="font-mono text-xs font-semibold text-[#b84e05]">
+                  Step {settings.currentStep + 1} of {lesson.steps.length}
                 </span>
               </div>
-              <div className="mt-1.5 flex flex-wrap gap-1">
+              <div className="mt-2 flex flex-wrap gap-1.5">
                 {lesson.steps.map((st, idx) => (
                   <button
                     key={st.stepNumber}
@@ -204,27 +216,27 @@ export const OrigamiLabControls: React.FC<OrigamiLabControlsProps> = ({
                     onClick={() =>
                       onChange((s) => ({ ...s, currentStep: idx, stepProgress: 0.85, autoTeach: false }))
                     }
-                    className={`border px-2 py-1 font-mono text-[10px] ${
+                    className={`cf-tap min-h-[34px] min-w-[34px] rounded-lg border px-2.5 py-1 font-mono text-xs font-semibold ${
                       settings.currentStep === idx
-                        ? 'border-[#e69138] bg-[#e69138]/20 text-white'
+                        ? 'border-[#d45d07] bg-orange-50 text-[#9a3412]'
                         : idx < settings.currentStep
-                          ? 'border-[#19c4b0]/45 text-[#19c4b0]'
-                          : 'border-white/12 text-white/55 hover:border-white/30'
+                          ? 'border-blue-200 bg-blue-50 text-[#0051c3]'
+                          : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
                     }`}
                   >
                     {st.stepNumber}
                   </button>
                 ))}
               </div>
-              <p className="mt-1.5 font-sans text-[11px] text-white/65">
-                <strong className="font-mono text-[10px] text-[#19c4b0]">TIP:</strong> {stepDef.tip}
+              <p className="mt-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs leading-relaxed text-slate-700">
+                <strong className="font-semibold text-[#0051c3]">Tip: </strong>
+                {stepDef.tip}
               </p>
             </div>
 
-            {/* 4. Live Fold Scrubber */}
             <RangeControl
               id="origami-scrub"
-              label="4. LIVE FOLD ANGLE SCRUBBER"
+              label="4. Live Fold Angle Scrubber"
               valueText={`${Math.round(settings.stepProgress * 100)}%`}
               min={0}
               max={1}
@@ -233,11 +245,10 @@ export const OrigamiLabControls: React.FC<OrigamiLabControlsProps> = ({
               onChange={(v) => onChange((s) => ({ ...s, stepProgress: v, autoTeach: false }))}
             />
 
-            {/* 5. Fold Animation Speed */}
             <RangeControl
               id="origami-speed"
-              label="5. TEACHER FOLD PACE"
-              valueText={`${settings.foldSpeed.toFixed(2)}X`}
+              label="5. Teacher Fold Pace"
+              valueText={`${settings.foldSpeed.toFixed(2)}×`}
               min={0.25}
               max={2.5}
               step={0.05}
@@ -246,9 +257,8 @@ export const OrigamiLabControls: React.FC<OrigamiLabControlsProps> = ({
               onChange={(v) => onChange((s) => ({ ...s, foldSpeed: v }))}
             />
 
-            {/* 6. Auto-Play Teacher Toggle */}
             <ToggleControl
-              label="6. AUTO-PLAY YOUTUBE TEACHER"
+              label="6. Auto-Play Step Teacher"
               checked={settings.autoTeach}
               onToggle={() => onChange((s) => ({ ...s, autoTeach: !s.autoTeach }))}
             />
@@ -257,13 +267,12 @@ export const OrigamiLabControls: React.FC<OrigamiLabControlsProps> = ({
 
         {/* GROUP 2: PAPER MATERIAL & STOCK (7 CONTROLS) */}
         {(activeTab === 'paper' || isFullscreen) && (
-          <div className="mt-4 space-y-3 border-t border-white/10 pt-3">
-            <div className="font-mono text-[9px] tracking-[0.16em] text-[#19c4b0]">
-              02. PAPER STOCK &amp; PHYSICS (7 CONTROLS)
+          <div className="mt-4 space-y-3.5 border-t border-slate-200 pt-3.5">
+            <div className="text-xs font-bold text-[#0051c3]">
+              Paper Stock &amp; Physics (7 Controls)
             </div>
 
-            {/* 7. Paper Stock Type */}
-            <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
               {PAPER_STOCKS.map((st) => (
                 <button
                   key={st.id}
@@ -271,10 +280,10 @@ export const OrigamiLabControls: React.FC<OrigamiLabControlsProps> = ({
                   onClick={() =>
                     onChange((s) => ({ ...s, paperStock: st.id, paperGsm: st.defaultGsm }))
                   }
-                  className={`border px-2 py-1.5 font-mono text-[10px] ${
+                  className={`cf-tap min-h-[38px] rounded-lg border px-2.5 py-1.5 text-xs font-medium ${
                     settings.paperStock === st.id
-                      ? 'border-[#e69138] bg-[#e69138]/16 text-white'
-                      : 'border-white/12 text-white/65 hover:border-white/35'
+                      ? 'border-[#d45d07] bg-orange-50 font-semibold text-[#9a3412]'
+                      : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
                   }`}
                 >
                   {st.label}
@@ -282,11 +291,10 @@ export const OrigamiLabControls: React.FC<OrigamiLabControlsProps> = ({
               ))}
             </div>
 
-            {/* 8–13. Physical Paper Sliders */}
             <RangeControl
               id="origami-gsm"
-              label="8. PAPER WEIGHT / THICKNESS"
-              valueText={`${settings.paperGsm} GSM`}
+              label="8. Paper Weight / Thickness"
+              valueText={`${settings.paperGsm} gsm`}
               min={40}
               max={300}
               step={5}
@@ -295,7 +303,7 @@ export const OrigamiLabControls: React.FC<OrigamiLabControlsProps> = ({
             />
             <RangeControl
               id="origami-grain"
-              label="9. PULP FIBER GRAIN"
+              label="9. Pulp Fiber Grain"
               valueText={`${Math.round(settings.fiberGrain * 100)}%`}
               min={0}
               max={1}
@@ -306,7 +314,7 @@ export const OrigamiLabControls: React.FC<OrigamiLabControlsProps> = ({
             />
             <RangeControl
               id="origami-sheen"
-              label="10. SURFACE GLOSS / SHEEN"
+              label="10. Surface Gloss / Sheen"
               valueText={`${Math.round(settings.surfaceSheen * 100)}%`}
               min={0}
               max={1}
@@ -316,7 +324,7 @@ export const OrigamiLabControls: React.FC<OrigamiLabControlsProps> = ({
             />
             <RangeControl
               id="origami-translucency"
-              label="11. BACKLIT TRANSLUCENCY"
+              label="11. Backlit Translucency"
               valueText={`${Math.round(settings.translucency * 100)}%`}
               min={0}
               max={1}
@@ -327,7 +335,7 @@ export const OrigamiLabControls: React.FC<OrigamiLabControlsProps> = ({
             />
             <RangeControl
               id="origami-stiffness"
-              label="12. PAPER STIFFNESS / MEMORY"
+              label="12. Paper Stiffness / Memory"
               valueText={`${Math.round(settings.stiffness * 100)}%`}
               min={0}
               max={1}
@@ -337,7 +345,7 @@ export const OrigamiLabControls: React.FC<OrigamiLabControlsProps> = ({
             />
             <RangeControl
               id="origami-edge"
-              label="13. DECKLED EDGE WEAR"
+              label="13. Deckled Edge Wear"
               valueText={`${Math.round(settings.edgeWear * 100)}%`}
               min={0}
               max={1}
@@ -351,15 +359,14 @@ export const OrigamiLabControls: React.FC<OrigamiLabControlsProps> = ({
 
         {/* GROUP 3: COLOR & SURFACE PRINT (6 CONTROLS) */}
         {(activeTab === 'print' || isFullscreen) && (
-          <div className="mt-4 space-y-3 border-t border-white/10 pt-3">
-            <div className="font-mono text-[9px] tracking-[0.16em] text-[#e69138]">
-              03. COLOR &amp; SURFACE PRINT (6 CONTROLS)
+          <div className="mt-4 space-y-3.5 border-t border-slate-200 pt-3.5">
+            <div className="text-xs font-bold text-[#d45d07]">
+              Color &amp; Surface Print (6 Controls)
             </div>
 
-            {/* 14. Front Paper Swatches */}
             <div>
-              <div className="font-mono text-[10px] text-white/60">14. FRONT SHEET COLOR</div>
-              <div className="mt-1.5 flex flex-wrap gap-1.5">
+              <div className="text-xs font-medium text-slate-700">14. Front Sheet Color</div>
+              <div className="mt-2 flex flex-wrap gap-2">
                 {FRONT_COLOR_SWATCHES.map((sw) => (
                   <button
                     key={sw.hex}
@@ -367,8 +374,10 @@ export const OrigamiLabControls: React.FC<OrigamiLabControlsProps> = ({
                     title={sw.label}
                     aria-label={`Front color ${sw.label}`}
                     onClick={() => onChange((s) => ({ ...s, frontColor: sw.hex }))}
-                    className={`h-6 w-6 border ${
-                      settings.frontColor === sw.hex ? 'border-white scale-110' : 'border-white/25'
+                    className={`h-7 w-7 rounded-lg border-2 transition-transform ${
+                      settings.frontColor === sw.hex
+                        ? 'scale-110 border-[#0b1220] shadow-xs'
+                        : 'border-slate-300 hover:scale-105'
                     }`}
                     style={{ backgroundColor: sw.hex }}
                   />
@@ -376,10 +385,9 @@ export const OrigamiLabControls: React.FC<OrigamiLabControlsProps> = ({
               </div>
             </div>
 
-            {/* 15. Back Kami Backing Swatches */}
             <div>
-              <div className="font-mono text-[10px] text-white/60">15. DUO-TONE BACK COLOR</div>
-              <div className="mt-1.5 flex flex-wrap gap-1.5">
+              <div className="text-xs font-medium text-slate-700">15. Duo-Tone Back Color</div>
+              <div className="mt-2 flex flex-wrap gap-2">
                 {BACK_COLOR_SWATCHES.map((sw) => (
                   <button
                     key={sw.hex}
@@ -387,8 +395,10 @@ export const OrigamiLabControls: React.FC<OrigamiLabControlsProps> = ({
                     title={sw.label}
                     aria-label={`Back color ${sw.label}`}
                     onClick={() => onChange((s) => ({ ...s, backColor: sw.hex }))}
-                    className={`h-6 w-6 border ${
-                      settings.backColor === sw.hex ? 'border-[#19c4b0] scale-110' : 'border-white/25'
+                    className={`h-7 w-7 rounded-lg border-2 transition-transform ${
+                      settings.backColor === sw.hex
+                        ? 'scale-110 border-[#0051c3] shadow-xs'
+                        : 'border-slate-300 hover:scale-105'
                     }`}
                     style={{ backgroundColor: sw.hex }}
                   />
@@ -396,19 +406,18 @@ export const OrigamiLabControls: React.FC<OrigamiLabControlsProps> = ({
               </div>
             </div>
 
-            {/* 16. Print Pattern */}
             <div>
-              <div className="font-mono text-[10px] text-white/60">16. TRADITIONAL PRINT PATTERN</div>
-              <div className="mt-1.5 grid grid-cols-2 gap-1.5 sm:grid-cols-3">
+              <div className="text-xs font-medium text-slate-700">16. Traditional Print Pattern</div>
+              <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
                 {PAPER_PATTERNS.map((pat) => (
                   <button
                     key={pat.id}
                     type="button"
                     onClick={() => onChange((s) => ({ ...s, printPattern: pat.id }))}
-                    className={`border px-2 py-1.5 font-mono text-[10px] ${
+                    className={`cf-tap min-h-[36px] rounded-lg border px-2.5 py-1.5 text-xs font-medium ${
                       settings.printPattern === pat.id
-                        ? 'border-[#19c4b0] bg-[#19c4b0]/16 text-white'
-                        : 'border-white/12 text-white/65 hover:border-white/35'
+                        ? 'border-[#0051c3] bg-blue-50 font-semibold text-[#0051c3]'
+                        : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
                     }`}
                   >
                     {pat.label}
@@ -417,11 +426,10 @@ export const OrigamiLabControls: React.FC<OrigamiLabControlsProps> = ({
               </div>
             </div>
 
-            {/* 17. Pattern Scale */}
             <RangeControl
               id="origami-pat-scale"
-              label="17. PRINT MOTIF SCALE"
-              valueText={`${settings.patternScale.toFixed(2)}X`}
+              label="17. Print Motif Scale"
+              valueText={`${settings.patternScale.toFixed(2)}×`}
               min={0.5}
               max={2.5}
               step={0.1}
@@ -429,19 +437,20 @@ export const OrigamiLabControls: React.FC<OrigamiLabControlsProps> = ({
               onChange={(v) => onChange((s) => ({ ...s, patternScale: v }))}
             />
 
-            {/* 18. Multi-Sheet Palette Harmony */}
             <div>
-              <div className="font-mono text-[10px] text-white/60">18. MULTI-SHEET PALETTE (2–5 SHEETS)</div>
-              <div className="mt-1.5 flex flex-wrap gap-1">
+              <div className="text-xs font-medium text-slate-700">
+                18. Multi-Sheet Palette (2–5 Sheets)
+              </div>
+              <div className="mt-2 flex flex-wrap gap-1.5">
                 {(Object.keys(SHEET_HARMONIES) as SheetHarmonyId[]).map((hId) => (
                   <button
                     key={hId}
                     type="button"
                     onClick={() => onChange((s) => ({ ...s, sheetHarmony: hId }))}
-                    className={`border px-2 py-1 font-mono text-[9px] uppercase ${
+                    className={`cf-tap min-h-[34px] rounded-lg border px-2.5 py-1 text-xs font-medium capitalize ${
                       settings.sheetHarmony === hId
-                        ? 'border-[#e69138] bg-[#e69138]/16 text-white'
-                        : 'border-white/12 text-white/60'
+                        ? 'border-[#d45d07] bg-orange-50 font-semibold text-[#9a3412]'
+                        : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
                     }`}
                   >
                     {hId}
@@ -450,10 +459,9 @@ export const OrigamiLabControls: React.FC<OrigamiLabControlsProps> = ({
               </div>
             </div>
 
-            {/* 19. Crease Ink Opacity */}
             <RangeControl
               id="origami-crease-ink"
-              label="19. CREASE GUIDE INK OPACITY"
+              label="19. Crease Guide Ink Opacity"
               valueText={`${Math.round(settings.creaseInkOpacity * 100)}%`}
               min={0}
               max={1}
@@ -467,23 +475,23 @@ export const OrigamiLabControls: React.FC<OrigamiLabControlsProps> = ({
 
         {/* GROUP 4: FOLDING GEOMETRY & GUIDES (6 CONTROLS) */}
         {(activeTab === 'geometry' || isFullscreen) && (
-          <div className="mt-4 space-y-2.5 border-t border-white/10 pt-3">
-            <div className="font-mono text-[9px] tracking-[0.16em] text-[#19c4b0]">
-              04. FOLDING GEOMETRY &amp; GUIDES (6 CONTROLS)
+          <div className="mt-4 space-y-3 border-t border-slate-200 pt-3.5">
+            <div className="text-xs font-bold text-[#0051c3]">
+              Folding Geometry &amp; Guides (6 Controls)
             </div>
             <ToggleControl
-              label="20. VALLEY / MOUNTAIN CREASE LINES"
+              label="20. Valley / Mountain Crease Lines"
               checked={settings.showValleyMountain}
               onToggle={() => onChange((s) => ({ ...s, showValleyMountain: !s.showValleyMountain }))}
             />
             <ToggleControl
-              label="21. 3D ANIMATED FOLD ARROWS"
+              label="21. 3D Animated Fold Arrows"
               checked={settings.showFoldArrows}
               onToggle={() => onChange((s) => ({ ...s, showFoldArrows: !s.showFoldArrows }))}
             />
             <RangeControl
               id="origami-sharpness"
-              label="22. CREASE SHARPNESS"
+              label="22. Crease Sharpness"
               valueText={`${Math.round(settings.creaseSharpness * 100)}%`}
               min={0}
               max={1}
@@ -493,7 +501,7 @@ export const OrigamiLabControls: React.FC<OrigamiLabControlsProps> = ({
             />
             <RangeControl
               id="origami-explode"
-              label="23. EXPLODE MULTI-SHEET ASSEMBLY"
+              label="23. Explode Multi-Sheet Assembly"
               valueText={`${Math.round(settings.explodeAssembly * 100)}%`}
               min={0}
               max={1}
@@ -503,17 +511,17 @@ export const OrigamiLabControls: React.FC<OrigamiLabControlsProps> = ({
               onChange={(v) => onChange((s) => ({ ...s, explodeAssembly: v }))}
             />
             <div>
-              <div className="font-mono text-[10px] text-white/60">24. PAPER ASPECT RATIO</div>
-              <div className="mt-1.5 grid grid-cols-4 gap-1">
+              <div className="text-xs font-medium text-slate-700">24. Paper Aspect Ratio</div>
+              <div className="mt-2 grid grid-cols-4 gap-1.5">
                 {(['square', 'a4', 'letter', 'strip'] as PaperAspectId[]).map((asp) => (
                   <button
                     key={asp}
                     type="button"
                     onClick={() => onChange((s) => ({ ...s, aspectRatio: asp }))}
-                    className={`border py-1 font-mono text-[9px] uppercase ${
+                    className={`cf-tap min-h-[34px] rounded-lg border py-1 text-xs font-medium capitalize ${
                       settings.aspectRatio === asp
-                        ? 'border-[#e69138] bg-[#e69138]/16 text-white'
-                        : 'border-white/12 text-white/60'
+                        ? 'border-[#d45d07] bg-orange-50 font-semibold text-[#9a3412]'
+                        : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
                     }`}
                   >
                     {asp}
@@ -522,7 +530,7 @@ export const OrigamiLabControls: React.FC<OrigamiLabControlsProps> = ({
               </div>
             </div>
             <ToggleControl
-              label="25. X-RAY FLAT CREASE PATTERN (CP)"
+              label="25. X-Ray Flat Crease Pattern (CP)"
               checked={settings.xrayCreasePattern}
               onToggle={() => onChange((s) => ({ ...s, xrayCreasePattern: !s.xrayCreasePattern }))}
             />
@@ -531,37 +539,39 @@ export const OrigamiLabControls: React.FC<OrigamiLabControlsProps> = ({
 
         {/* GROUP 5: CAMERA & STUDIO DESK (5 CONTROLS) */}
         {(activeTab === 'studio' || isFullscreen) && (
-          <div className="mt-4 space-y-2.5 border-t border-white/10 pt-3">
-            <div className="font-mono text-[9px] tracking-[0.16em] text-[#e69138]">
-              05. CAMERA &amp; STUDIO DESK (5 CONTROLS)
+          <div className="mt-4 space-y-3 border-t border-slate-200 pt-3.5">
+            <div className="text-xs font-bold text-[#d45d07]">
+              Camera &amp; Studio Desk (5 Controls)
             </div>
             <div>
-              <div className="font-mono text-[10px] text-white/60">26. STUDIO CAMERA ANGLE</div>
-              <div className="mt-1.5 grid grid-cols-5 gap-1">
-                {(['teacher', 'overhead', 'side', 'isometric', 'under'] as OrigamiCameraId[]).map((cam) => (
-                  <button
-                    key={cam}
-                    type="button"
-                    onClick={() => onChange((s) => ({ ...s, cameraPreset: cam }))}
-                    className={`border py-1 font-mono text-[9px] uppercase ${
-                      settings.cameraPreset === cam
-                        ? 'border-[#19c4b0] bg-[#19c4b0]/16 text-white'
-                        : 'border-white/12 text-white/60'
-                    }`}
-                  >
-                    {cam}
-                  </button>
-                ))}
+              <div className="text-xs font-medium text-slate-700">26. Studio Camera Angle</div>
+              <div className="mt-2 grid grid-cols-5 gap-1.5">
+                {(['teacher', 'overhead', 'side', 'isometric', 'under'] as OrigamiCameraId[]).map(
+                  (cam) => (
+                    <button
+                      key={cam}
+                      type="button"
+                      onClick={() => onChange((s) => ({ ...s, cameraPreset: cam }))}
+                      className={`cf-tap min-h-[34px] rounded-lg border py-1 text-[11px] font-medium capitalize ${
+                        settings.cameraPreset === cam
+                          ? 'border-[#0051c3] bg-blue-50 font-semibold text-[#0051c3]'
+                          : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                      }`}
+                    >
+                      {cam}
+                    </button>
+                  ),
+                )}
               </div>
             </div>
             <ToggleControl
-              label="27. AUTO-TURNTABLE ORBIT"
+              label="27. Auto-Turntable Orbit"
               checked={settings.autoTurntable}
               onToggle={() => onChange((s) => ({ ...s, autoTurntable: !s.autoTurntable }))}
             />
             <RangeControl
               id="origami-warmth"
-              label="28. LAMP WARMTH (COOL – TUNGSTEN)"
+              label="28. Lamp Warmth (Cool – Warm)"
               valueText={`${Math.round(settings.lightWarmth * 100)}%`}
               min={0}
               max={1}
@@ -571,7 +581,7 @@ export const OrigamiLabControls: React.FC<OrigamiLabControlsProps> = ({
             />
             <RangeControl
               id="origami-shadow"
-              label="29. STUDIO SHADOW DEPTH"
+              label="29. Studio Shadow Depth"
               valueText={`${Math.round(settings.shadowDepth * 100)}%`}
               min={0}
               max={1}
@@ -581,7 +591,7 @@ export const OrigamiLabControls: React.FC<OrigamiLabControlsProps> = ({
               onChange={(v) => onChange((s) => ({ ...s, shadowDepth: v }))}
             />
             <ToggleControl
-              label="30. ARCHITECT CUTTING MAT GRID"
+              label="30. Architect Cutting Mat Grid"
               checked={settings.showCuttingMat}
               onToggle={() => onChange((s) => ({ ...s, showCuttingMat: !s.showCuttingMat }))}
             />

@@ -1,14 +1,55 @@
-import React, { useEffect, useState } from 'react';
-import { Menu, X } from 'lucide-react';
-import { CHAPTERS } from '../data/chapters';
+import React, { useEffect, useRef, useState } from 'react';
+import { ArrowRight, Menu, Search, X } from 'lucide-react';
+import { CHAPTERS, type ChapterStyleId } from '../data/chapters';
+import { clampUnit } from '../utils/descent';
 
 interface NavbarProps {
-  activeChapterIndex: number;
+  activeSection: string;
   onNavigateTarget: (selector: string) => void;
+  onLaunchLab: (styleId: ChapterStyleId) => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ activeChapterIndex, onNavigateTarget }) => {
+export const Navbar: React.FC<NavbarProps> = ({
+  activeSection,
+  onNavigateTarget,
+  onLaunchLab,
+}) => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [query, setQuery] = useState('');
+  const progressBarRef = useRef<HTMLDivElement | null>(null);
+
+  // Scroll-reactive elevation + zero-re-render progress bar update
+  useEffect(() => {
+    let rafPending = false;
+    const syncScroll = () => {
+      rafPending = false;
+      const y = window.scrollY;
+      setScrolled((prev) => {
+        const next = y > 8;
+        return prev === next ? prev : next;
+      });
+      if (progressBarRef.current) {
+        const doc = document.documentElement;
+        const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+        const progress = clampUnit(y / maxScroll);
+        progressBarRef.current.style.transform = `scaleX(${progress})`;
+      }
+    };
+    const onScroll = () => {
+      if (!rafPending) {
+        rafPending = true;
+        requestAnimationFrame(syncScroll);
+      }
+    };
+    syncScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, []);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -19,169 +60,231 @@ export const Navbar: React.FC<NavbarProps> = ({ activeChapterIndex, onNavigateTa
     return () => window.removeEventListener('keydown', onKey);
   }, [menuOpen]);
 
-  const chapterLabel =
-    activeChapterIndex === 0
-      ? 'CH. 00'
-      : `CH. ${String(activeChapterIndex).padStart(2, '0')}`;
-
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, selector: string) => {
     e.preventDefault();
     setMenuOpen(false);
     onNavigateTarget(selector);
   };
 
+  const filteredChapters = query.trim()
+    ? CHAPTERS.filter((ch) => {
+        const q = query.toLowerCase();
+        return (
+          ch.title.toLowerCase().includes(q) ||
+          ch.number.includes(q) ||
+          ch.algorithm.toLowerCase().includes(q) ||
+          ch.description.toLowerCase().includes(q)
+        );
+      })
+    : CHAPTERS;
+
   return (
     <>
-      {/* Strictly NON-STICKY header: natural document flow, scrolls away with the hero */}
+      {/* Sticky Header: stays anchored cleanly on scroll with subtle frosted elevation */}
       <header
         data-testid="site-navbar"
-        className="relative z-30 w-full border-b border-white/12 bg-[#0c0a08]/75 backdrop-blur-sm"
+        data-scrolled={String(scrolled)}
+        className={`sticky top-0 z-40 h-16 w-full border-b transition-[background-color,border-color,box-shadow] duration-200 ${
+          scrolled
+            ? 'border-slate-200/90 bg-white/94 shadow-[0_4px_20px_-10px_rgba(15,23,42,0.12)] backdrop-blur-md'
+            : 'border-slate-200/70 bg-white/90 backdrop-blur-sm'
+        }`}
       >
-        <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-6 px-6 py-5 md:px-10 lg:px-14">
-          {/* Left: Minimal typographic wordmark */}
+        <div className="mx-auto flex h-full max-w-[1280px] items-center justify-between gap-8 px-6 md:px-8">
+          {/* Zone 1: Clean single-line brand wordmark */}
           <a
             href="#top"
             onClick={(e) => handleLinkClick(e, '#top')}
-            className="font-display text-2xl font-black tracking-[0.06em] text-[#f5f2ed] whitespace-nowrap shrink-0 transition-colors hover:text-[#e69138]"
-            data-cursor="expand"
+            className="inline-flex items-center gap-2.5 font-display text-lg font-extrabold tracking-[-0.03em] text-[#0b1220] whitespace-nowrap shrink-0 transition-colors duration-150 hover:text-[#d45d07]"
           >
-            REALMS®
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              className="h-5 w-5 shrink-0 text-[#f38020]"
+              fill="none"
+            >
+              <rect x="2" y="2" width="9" height="9" rx="2" fill="currentColor" />
+              <rect x="13" y="2" width="9" height="9" rx="2" fill="currentColor" fillOpacity="0.35" />
+              <rect x="2" y="13" width="9" height="9" rx="2" fill="currentColor" fillOpacity="0.35" />
+              <rect x="13" y="13" width="9" height="9" rx="2" fill="#0b1220" />
+            </svg>
+            <span>REALMS</span>
           </a>
 
-          {/* Center: Clean uppercase navigation links */}
+          {/* Zone 2: Four concise single-line text links */}
           <nav
             aria-label="Primary navigation"
-            className="hidden items-center gap-10 md:flex"
+            className="hidden items-center gap-8 md:flex"
           >
-            <a
-              href="#chapter-01"
-              onClick={(e) => handleLinkClick(e, '#chapter-01')}
-              className="nav-link-underline font-mono text-[11px] tracking-[0.24em] text-white/75 transition-colors hover:text-white whitespace-nowrap shrink-0"
-              data-cursor="expand"
-            >
-              EXPLORE
-            </a>
             <a
               href="#experiments"
               onClick={(e) => handleLinkClick(e, '#experiments')}
-              className="nav-link-underline font-mono text-[11px] tracking-[0.24em] text-white/75 transition-colors hover:text-white whitespace-nowrap shrink-0"
-              data-cursor="expand"
+              data-active={String(activeSection === 'experiments')}
+              className={`nav-link-underline text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 ${
+                activeSection === 'experiments'
+                  ? 'text-[#0b1220]'
+                  : 'text-slate-600 hover:text-[#0b1220]'
+              }`}
             >
-              EXPERIMENTS
+              Interactive Lab
+            </a>
+            <a
+              href="#dimensions"
+              onClick={(e) => handleLinkClick(e, '#dimensions')}
+              data-active={String(activeSection === 'dimensions')}
+              className={`nav-link-underline text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 ${
+                activeSection === 'dimensions'
+                  ? 'text-[#0b1220]'
+                  : 'text-slate-600 hover:text-[#0b1220]'
+              }`}
+            >
+              Dimensions
+            </a>
+            <a
+              href="#principles"
+              onClick={(e) => handleLinkClick(e, '#principles')}
+              data-active={String(activeSection === 'principles')}
+              className={`nav-link-underline text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 ${
+                activeSection === 'principles'
+                  ? 'text-[#0b1220]'
+                  : 'text-slate-600 hover:text-[#0b1220]'
+              }`}
+            >
+              Architecture
             </a>
             <a
               href="#about"
               onClick={(e) => handleLinkClick(e, '#about')}
-              className="nav-link-underline font-mono text-[11px] tracking-[0.24em] text-white/75 transition-colors hover:text-white whitespace-nowrap shrink-0"
-              data-cursor="expand"
+              data-active={String(activeSection === 'about')}
+              className={`nav-link-underline text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 ${
+                activeSection === 'about'
+                  ? 'text-[#0b1220]'
+                  : 'text-slate-600 hover:text-[#0b1220]'
+              }`}
             >
-              ABOUT
+              About
             </a>
           </nav>
 
-          {/* Right: Current chapter indicator + accessible directory menu trigger */}
-          <div className="flex items-center gap-4 shrink-0">
-            <span className="hidden font-mono text-[11px] tracking-[0.22em] text-white/55 tabular-nums sm:inline whitespace-nowrap">
-              {chapterLabel} / 20
-            </span>
+          {/* Zone 3: Single Primary Action + Mobile Drawer Toggle */}
+          <div className="flex items-center gap-3 shrink-0">
+            <button
+              type="button"
+              onClick={() => onNavigateTarget('#experiments')}
+              className="cf-btn-primary group hidden items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-semibold whitespace-nowrap shrink-0 md:inline-flex"
+            >
+              <span>Open Lab</span>
+              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5" />
+            </button>
+
             <button
               type="button"
               onClick={() => setMenuOpen(true)}
-              aria-label="Open dimensions index menu"
+              aria-label="Open dimensions directory menu"
               aria-expanded={menuOpen}
-              className="inline-flex h-10 w-10 items-center justify-center border border-white/15 bg-white/[0.03] text-white/85 transition-colors hover:border-[#e69138] hover:text-white"
-              data-cursor="expand"
+              className="cf-tap inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50 hover:text-[#0b1220] md:hidden"
             >
-              <Menu className="h-4 w-4" />
+              <Menu className="h-5 w-5" />
             </button>
           </div>
         </div>
 
-        {/* Subtle hacker-grid bottom border corner detailing */}
+        {/* Hairline scroll-progress indicator anchored to sticky header bottom */}
         <div
           aria-hidden="true"
-          className="pointer-events-none mx-auto flex max-w-[1440px] items-center justify-between px-6 md:px-10 lg:px-14"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-transparent"
         >
-          <span className="h-1.5 w-px bg-[#e69138]/60" />
-          <span className="h-1 w-px bg-white/25" />
-          <span className="h-1.5 w-px bg-[#19c4b0]/60" />
+          <div
+            ref={progressBarRef}
+            data-testid="scroll-progress-bar"
+            className="h-full w-full origin-left bg-[#f38020] will-change-transform"
+            style={{ transform: 'scaleX(0)' }}
+          />
         </div>
       </header>
 
-      {/* Fullscreen Chapter Directory Overlay */}
+      {/* Accessible Slide-Over Quick Directory Drawer (Mobile & Search Jump) */}
       {menuOpen && (
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Dimensions Index"
-          className="fixed inset-0 z-50 overflow-y-auto bg-[#0c0a08]/96 backdrop-blur-xl"
+          aria-label="Dimensions Directory"
+          className="fixed inset-0 z-50 overflow-y-auto bg-white/98 backdrop-blur-md"
         >
-          <div className="mx-auto max-w-[1320px] px-6 py-8 md:px-12">
-            <div className="flex items-center justify-between border-b border-white/12 pb-6">
-              <div>
-                <span className="font-display text-2xl font-black tracking-[0.06em] text-[#f5f2ed]">
-                  REALMS®
-                </span>
-                <p className="mt-1 font-mono text-[11px] tracking-[0.22em] text-white/50">
-                  DIMENSIONS DIRECTORY · 00M TO -2000M
-                </p>
-              </div>
+          <div className="mx-auto max-w-[960px] px-6 py-6 md:px-8">
+            <div className="flex items-center justify-between border-b border-slate-200 pb-4">
+              <span className="font-display text-lg font-extrabold tracking-[-0.03em] text-[#0b1220]">
+                REALMS Directory
+              </span>
               <button
                 type="button"
                 onClick={() => setMenuOpen(false)}
-                aria-label="Close dimensions index menu"
-                className="inline-flex h-11 w-11 items-center justify-center border border-white/20 text-white transition-colors hover:border-[#e69138] hover:text-[#e69138]"
+                aria-label="Close dimensions directory menu"
+                className="cf-tap inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-slate-700 hover:border-slate-300 hover:bg-slate-50"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            {/* Quick Section Links */}
-            <div className="mt-6 flex flex-wrap gap-6 border-b border-white/10 pb-6 font-mono text-xs tracking-[0.2em]">
-              <a
-                href="#chapter-01"
-                onClick={(e) => handleLinkClick(e, '#chapter-01')}
-                className="text-white/80 hover:text-[#e69138]"
-              >
-                01. EXPLORE DIMENSIONS
-              </a>
-              <a
-                href="#experiments"
-                onClick={(e) => handleLinkClick(e, '#experiments')}
-                className="text-white/80 hover:text-[#19c4b0]"
-              >
-                02. THE EXPERIMENTAL LAB
-              </a>
-              <a
-                href="#about"
-                onClick={(e) => handleLinkClick(e, '#about')}
-                className="text-white/80 hover:text-white"
-              >
-                03. ABOUT THE LAB
-              </a>
+            {/* Section links */}
+            <div className="mt-5 flex flex-wrap gap-3 border-b border-slate-200 pb-5">
+              {[
+                { label: 'Interactive Lab', href: '#experiments' },
+                { label: 'All 20 Dimensions', href: '#dimensions' },
+                { label: 'Architecture', href: '#principles' },
+                { label: 'About', href: '#about' },
+              ].map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onClick={(e) => handleLinkClick(e, item.href)}
+                  className="cf-btn-secondary rounded-lg px-3.5 py-2 text-sm font-medium"
+                >
+                  {item.label}
+                </a>
+              ))}
             </div>
 
-            {/* All 20 Chapters Grid */}
-            <div className="mt-8 grid grid-cols-1 gap-x-8 gap-y-2 sm:grid-cols-2 lg:grid-cols-4">
-              {CHAPTERS.map((ch) => (
-                <a
+            {/* Instant Search */}
+            <div className="relative mt-5">
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Filter 20 labs by name or technique..."
+                aria-label="Filter 20 labs"
+                className="w-full rounded-lg border border-slate-300 bg-white py-2.5 pl-10 pr-4 text-sm text-[#0b1220] placeholder:text-slate-400 focus:border-[#0051c3]"
+              />
+            </div>
+
+            {/* Filtered Grid */}
+            <div className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2">
+              {filteredChapters.map((ch) => (
+                <button
                   key={ch.id}
-                  href={`#chapter-${ch.number}`}
-                  onClick={(e) => handleLinkClick(e, `#chapter-${ch.number}`)}
-                  className="group flex items-baseline justify-between border-b border-white/8 py-3 transition-colors hover:border-[#e69138]/60"
+                  type="button"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    onLaunchLab(ch.id);
+                  }}
+                  className="cf-tap group flex items-center justify-between rounded-lg border border-slate-200 bg-white px-4 py-3 text-left hover:border-[#f38020] hover:bg-slate-50"
                 >
-                  <div className="flex items-baseline gap-3">
-                    <span className="font-mono text-xs text-[#e69138] tabular-nums">
-                      {ch.number}
-                    </span>
-                    <span className="font-display text-2xl font-bold uppercase tracking-[0.02em] text-white/85 group-hover:text-white">
-                      {ch.title}
-                    </span>
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <span className="font-mono text-xs font-medium text-[#d45d07] tabular-nums">
+                        {ch.number}
+                      </span>
+                      <span className="font-display text-sm font-semibold text-[#0b1220]">
+                        {ch.title
+                          .toLowerCase()
+                          .replace(/\b\w/g, (c) => c.toUpperCase())}
+                      </span>
+                    </div>
+                    <p className="mt-0.5 text-xs text-slate-500">{ch.algorithm}</p>
                   </div>
-                  <span className="font-mono text-[10px] tracking-[0.14em] text-white/40 tabular-nums">
-                    {ch.depthLabel}
-                  </span>
-                </a>
+                  <ArrowRight className="h-4 w-4 text-slate-400 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-[#d45d07]" />
+                </button>
               ))}
             </div>
           </div>

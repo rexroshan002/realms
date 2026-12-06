@@ -1,0 +1,234 @@
+# REALMS® — Complete Technical & Scientific Reference
+
+> Explore 20 interactive physics, chemistry, optics, and 3D generative laboratories in your browser—with 218 chemicals, live telemetry, and guided experiments.
+
+Canonical URL: https://ais-pre-ifp77hu2r7ua7oxboosayq-191352478492.asia-southeast1.run.app/
+Sitemap: https://ais-pre-ifp77hu2r7ua7oxboosayq-191352478492.asia-southeast1.run.app/sitemap.xml
+
+## Detailed Laboratory Specifications (01–20)
+
+### 01 — Ink
+- URL: https://ais-pre-ifp77hu2r7ua7oxboosayq-191352478492.asia-southeast1.run.app/?lab=ink
+- Institutional Benchmark: ACS & NIST Aqueous Chemistry Lab
+- Core Equation: NaHCO₃ + CH₃COOH → CH₃COONa + H₂O + CO₂↑
+- Summary: Think of the canvas as a real backlit laboratory cuvette: heavy liquids sink beneath light oils, acids and bases neutralize on contact, and reactive metals release gas bubbles and heat.
+- Guided Experiments:
+  - **Universal pH Rainbow** (Acid–Base): Watch universal indicator shift cleanly from crimson acid (pH 1) through emerald neutral (pH 7) to deep violet alkali (pH 14).
+  - **Sodium + Water Ignition** (Exothermic): Observe alkali metal skittering across water as rapid H₂ gas bubbles and exothermic heat sparks erupt at the liquid boundary.
+  - **ISS Microgravity Diffusion** (0.00 G): With gravity set to zero like aboard the International Space Station, ink plumes expand purely via radial molecular diffusion instead of sinking.
+
+### 02 — Matrix Rain
+- URL: https://ais-pre-ifp77hu2r7ua7oxboosayq-191352478492.asia-southeast1.run.app/?lab=matrix-rain
+- Institutional Benchmark: Bell Labs & MIT Information Theory Lab
+- Core Equation: I(y, t) = I₀ · e^(−λΔy) · H = −Σ pᵢ log₂ pᵢ
+- Summary: Each falling column acts like a real CRT oscilloscope trace: the bright leading character excites green phosphor that fades exponentially behind it while your cursor acts as a live signal decoder.
+- Guided Experiments:
+  - **Hex-Binary Telemetry** (4.0 bit/sym): Switching to binary-hex lowers Shannon entropy to 4 bits per symbol—notice how hexadecimal patterns become immediately easier for the eye to lock onto.
+  - **EMP Signal Jamming** (Pulse Wave): Watch the electromagnetic shockwave scramble glyph phase outward from the center before error-correction stabilizes the columns.
+  - **Wide-Aperture Decryptor** (Lens 200px): Sweep your pointer across the canvas to inspect clean decoded symbols inside an expanded 200 px signal lens.
+
+### 03 — Chrome
+- URL: https://ais-pre-ifp77hu2r7ua7oxboosayq-191352478492.asia-southeast1.run.app/?lab=chrome
+- Institutional Benchmark: NASA Glenn & MIT Ferrofluid Materials Lab
+- Core Equation: Ga₀.₆₈₅In₀.₂₁₅Sn₀.₁₀ · Fe₃O₄ (Colloidal Suspension)
+- Summary: Liquid-metal alloys like Galinstan have nearly 10× the surface tension of water—so touching the floating orb dents it like heavy mercury, then surface tension smoothly pulls it back into a perfect mirror sphere.
+- Guided Experiments:
+  - **Heavy Mercury Relaxation** (High Viscosity): Touch or drag across the orb: thick internal viscosity slows ripples into sculptural folds that linger between liquid and solid.
+  - **High-Tension Mirror Snap** (718 mN/m): Strong elastic recovery snaps displaced alloy rapidly back into a zero-distortion metallic sphere.
+  - **Zero-G Acoustic Levitation** (Drift 0.0): Locks the orb motionless in an acoustic levitation node—like containerless alloy testing on NASA microgravity flights.
+
+### 04 — Wireframe
+- URL: https://ais-pre-ifp77hu2r7ua7oxboosayq-191352478492.asia-southeast1.run.app/?lab=wireframe
+- Institutional Benchmark: NASA JPL Photogrammetry & Stanford 3D Lab
+- Core Equation: G = √(Gₓ² + Gᵧ²) · z(x, y) = α · L(x, y)
+- Summary: Just like NASA’s Mars Reconnaissance Orbiter converts grayscale radar scans into 3D terrain maps, brighter pixels lift higher on the Z-axis while Sobel filters trace crisp structural edges.
+- Guided Experiments:
+  - **Mars-Style Topographic DEM** (Elevation Map): Watch brightness gradients extrude into crisp topographic ridge lines—drag to inspect the 3D terrain profile from any angle.
+  - **Dense Photogrammetry Mesh** (60×60 Grid): Higher grid resolution captures fine curvature detail on the torus knot at the cost of tighter polygon spacing.
+  - **Inverted Cavity Scan** (Invert Z): Inverting elevation flips shadows into peaks—useful for inspecting recessed cavities and etched engravings.
+
+### 05 — Stained Glass
+- URL: https://ais-pre-ifp77hu2r7ua7oxboosayq-191352478492.asia-southeast1.run.app/?lab=stained-glass
+- Institutional Benchmark: Corning Glass Research & Fracture Lab
+- Core Equation: SiO₂ + Na₂CO₃ + CaCO₃ + (CoO / CuO / Au⁰)
+- Summary: Glass is an amorphous silica network with no flexible crystal layers to bend—so once impact stress exceeds Griffith’s threshold, energy escapes instantaneously as branching radial and spiderweb cracks.
+- Guided Experiments:
+  - **Laminated Spiderweb Impact** (Radial + Ring): Radial stress cracks shoot outward first, followed by concentric ring fractures as elastic shockwaves reflect back.
+  - **Tempered Gravity Shatter** (Free-Fall): High stored energy breaks the Voronoi panes free from the lead came channels so individual glass shards tumble under gravity.
+  - **High-Density Cathedral Rose** (140 Panes): More lead came joints localize fracture propagation inside smaller cells—one reason historic cathedral rose windows survive wind loads.
+
+### 06 — Boids
+- URL: https://ais-pre-ifp77hu2r7ua7oxboosayq-191352478492.asia-southeast1.run.app/?lab=boids
+- Institutional Benchmark: Woods Hole Oceanographic & Princeton Swarm Lab
+- Core Equation: aᵢ = wₛF_sep + wₐF_align + w_cF_coh
+- Summary: No fish knows the shape of the whole school. Each swimmer only watches its nearest neighbors, yet those local adjustments instantaneously transmit predator avoidance waves across the entire shoal.
+- Guided Experiments:
+  - **Sardine Bait-Ball Vortex** (Torus Milling): High cohesion plus vortex current pulls 100 sardines into a tightly spinning defensive torus seen on marine documentaries.
+  - **Predator Flash Expansion** (Escape Wave): Move your cursor into the school: fish split symmetrically around the threat to confuse predator targeting, then re-merge behind it.
+  - **Starling Murmuration Wave** (High Alignment): Balanced alignment and speed produce fluid density waves that ripple across the entire flock in milliseconds.
+
+### 07 — Aurora
+- URL: https://ais-pre-ifp77hu2r7ua7oxboosayq-191352478492.asia-southeast1.run.app/?lab=aurora
+- Institutional Benchmark: NOAA Space Weather Prediction Center (SWPC)
+- Core Equation: O(¹S→¹D) 557.7 nm · O(¹D→³P) 630.0 nm · N₂⁺ 427.8 nm
+- Summary: Think of the Kp index (0–9) as a fever thermometer for Earth’s magnetic field: quiet Kp 2 stays near the Arctic Circle, while a Kp 9 G5 superstorm pushes glowing oxygen curtains all the way to mid-latitudes.
+- Guided Experiments:
+  - **May 2024 G5 Superstorm** (Kp 9 · Extreme): At Kp 9 and 860 km/s solar wind, intense 630.0 nm high-altitude crimson oxygen floods overhead as an explosive magnetic corona.
+  - **STEVE Sub-Auroral Ribbon** (Mauve Plasma): Discovered by citizen scientists & NASA: a narrow mauve plasma stream flowing at 6 km/s with green picket-fence pillars below.
+  - **Quiet Arctic Curtain** (Kp 2 · 557.7 nm): Calm solar wind excites atomic oxygen at 110 km altitude, producing textbook emerald-green curtains mirrored on an arctic lake.
+
+### 08 — Low Poly
+- URL: https://ais-pre-ifp77hu2r7ua7oxboosayq-191352478492.asia-southeast1.run.app/?lab=low-poly
+- Institutional Benchmark: USGS & ETH Zürich Geomorphology Lab
+- Core Equation: n̂ = normalize((v₁ − v₀) × (v₂ − v₀))
+- Summary: Instead of smoothing light across curves, every flat triangle computes a single surface normal—turning terrain heightfields into crisp geological facets that crack apart along fault lines when struck.
+- Guided Experiments:
+  - **Volcanic Tectonic Planet** (Level 4 Mesh): High relief and volcanic biome expose glowing magma fissures—click anywhere on the crust to trigger a tectonic shockwave.
+  - **Glacial Sea-Level Survey** (Bathymetry): Raising sea level floods coastal lowlands while faceted glacial peaks catch directional polar sunlight.
+  - **Geodesic Mesh Inspection** (Wire Overlay): Overlaying edge topology reveals how icosahedral subdivision distributes triangles evenly without polar pinching.
+
+### 09 — Origami
+- URL: https://ais-pre-ifp77hu2r7ua7oxboosayq-191352478492.asia-southeast1.run.app/?lab=origami
+- Institutional Benchmark: NASA JPL Deployable Origami & MIT CSAIL Lab
+- Core Equation: Σ α₂ᵢ = Σ α₂ᵢ₊₁ = π  (Kawasaki’s Theorem)
+- Summary: NASA JPL engineers use the exact same valley-and-mountain crease math as paper cranes to pack 25-meter space telescope mirrors and solar wings inside narrow rocket fairings.
+- Guided Experiments:
+  - **Guided Crane Lesson** (Auto-Teach): Follow the animated valley (dashed) and mountain crease guides step by step while rotating the 3D sheet from any angle.
+  - **Rigid-Panel Kabuto Fold** (220 GSM · Stiff): Notice how stiff, high-GSM panels fold cleanly along coupled creases—the same geometric principle NASA JPL uses for deployable solar arrays.
+  - **5-Sheet Modular Kusudama** (5 Sheets): Five independent sheets lock together purely through paper friction and dihedral symmetry without glue.
+
+### 10 — Voronoi
+- URL: https://ais-pre-ifp77hu2r7ua7oxboosayq-191352478492.asia-southeast1.run.app/?lab=voronoi
+- Institutional Benchmark: ETH Zürich & Parametric Geometry Lab
+- Core Equation: V(pᵢ) = { x ∈ ℝ² : ‖x − pᵢ‖ ≤ ‖x − pⱼ‖ }
+- Summary: Every point inside a Voronoi cell is closer to its own seed than to any other seed. Running Lloyd relaxation gently nudges each seed to its cell’s center of mass, turning chaotic noise into balanced honeycombs.
+- Guided Experiments:
+  - **Organic Cellular Foam** (Lloyd Relax): High fillet radius plus Lloyd relaxation transforms jagged polygons into lightweight trabecular bone and leaf-vein geometry.
+  - **Delaunay Structural Truss** (Dual Graph): Connecting neighboring Voronoi seeds generates the mathematically dual Delaunay triangulation used in finite-element bridges.
+  - **Parametric CNC Facade** (Architecture): Darker image zones open wider apertures—just like responsive solar-shading facades designed in Grasshopper.
+
+### 11 — Kaleidoscope
+- URL: https://ais-pre-ifp77hu2r7ua7oxboosayq-191352478492.asia-southeast1.run.app/?lab=kaleidoscope
+- Institutional Benchmark: NIST Geometric Optics & Symmetry Lab
+- Core Equation: Dₙ = ⟨r, s | rⁿ = s² = (sr)² = 1⟩
+- Summary: Two mirrors angled at 30° reflect one tiny wedge 12 times around a circle (group D₆). Adding prism dispersion splits white light into subtle spectral fringes along every faceted glass edge.
+- Guided Experiments:
+  - **12-Fold Hexagonal Crystal** (D₁₂ · 15° Wedge): Twelve mirror planes echo snowflake crystallography—click to tumble the refracting gems under chamber gravity.
+  - **High-Dispersion Crown Prism** (RGB Split): Cranking dispersion separates short-wavelength violet from long-wavelength red along high-contrast crystal edges.
+  - **Interactive Symmetry Paint** (Draw Live): Drag across the viewport to paint directly inside one mirror wedge and watch all reflections update simultaneously.
+
+### 12 — Spirograph
+- URL: https://ais-pre-ifp77hu2r7ua7oxboosayq-191352478492.asia-southeast1.run.app/?lab=spirograph
+- Institutional Benchmark: Swiss Horology & Banknote Guilloché Lab
+- Core Equation: x(θ) = (R − r)cos θ + d cos((R − r)θ / r)
+- Summary: The exact number of petals is pure number theory: divide the outer ring teeth R by the greatest common divisor gcd(R, r). Coprime gears weave dense rose-engine tapestries before closing!
+- Guided Experiments:
+  - **Banknote Guilloché Rosette** (Prime Ratio): Nearly coprime teeth (R=105, r=32) force 32 full revolutions before the curve closes—creating authentic security-engraving moiré.
+  - **8-Point Horology Star** (R:r = 8:3): With R=96 and r=36, gcd(96,36)=12 yields exactly 8 symmetric points in 3 revolutions.
+  - **Epitrochoid Outer Lotus** (Outer Roll): Rolling outside the stator ring flips curvature outward into radiant floral lobes with 3 parallel styluses.
+
+### 13 — Fireworks
+- URL: https://ais-pre-ifp77hu2r7ua7oxboosayq-191352478492.asia-southeast1.run.app/?lab=fireworks
+- Institutional Benchmark: NIST Atomic Spectra & Pyrotechnics Lab
+- Core Equation: KNO₃ + C + S + (Sr²⁺ / Ba²⁺ / Cu²⁺ / Na⁺) → hν
+- Summary: Each firework color is literally quantum mechanics in the sky: burning metal salts kick electrons into higher orbitals, and when they drop back they emit exact wavelengths—650 nm strontium red, 524 nm barium green, 450 nm copper blue.
+- Guided Experiments:
+  - **Copper(I) Chloride Blue** (450 nm · 2.75 eV): Copper blue is the hardest firework color in chemistry—too hot and CuCl breaks down, too cool and it won’t emit 450 nm blue photons.
+  - **Charcoal Willow Hang-Time** (High Drag): High air drag slows incandescent carbon-iron sparks quickly so gravity pulls them downward into weeping willow curtains.
+  - **Barium Emerald Crossette** (524 nm · Split): Secondary flash charges inside each barium-salt star split mid-flight into synchronized green sub-bursts.
+
+### 14 — Smoke
+- URL: https://ais-pre-ifp77hu2r7ua7oxboosayq-191352478492.asia-southeast1.run.app/?lab=smoke
+- Institutional Benchmark: NASA Langley Wind Tunnel & Caltech Fluid Lab
+- Core Equation: CₓHᵧ + O₂ → CO₂ + H₂O + C(s) · ρ(∂u/∂t + u·∇u) = −∇p + μ∇²u
+- Summary: Just like NASA Langley wind tunnels inject smoke filaments over wing models, this live Navier-Stokes solver lets you feel how air accelerates over an airfoil and sheds alternating Kármán vortices behind obstacles.
+- Guided Experiments:
+  - **Kármán Vortex Street** (Re ≈ 180): Watch alternating clockwise and counter-clockwise vortices peel rhythmically off the top and bottom of the cylinder.
+  - **Airfoil Aerodynamic Stall** (AoA +18°): Tilting the wing to +18° angle of attack separates airflow off the upper surface—the exact stall transition aerospace engineers test to avoid.
+  - **Laminar-to-Turbulent Plume** (Thermal Rise): Notice how warm incense rises in a glassy smooth laminar ribbon first, then breaks into curling Kelvin-Helmholtz eddies higher up.
+
+### 15 — Isometric City
+- URL: https://ais-pre-ifp77hu2r7ua7oxboosayq-191352478492.asia-southeast1.run.app/?lab=isometric-city
+- Institutional Benchmark: MIT City Science & Urban Informatics Lab
+- Core Equation: P_iso = R_x(35.264°) · R_y(45°)
+- Summary: Orthographic projection eliminates perspective distortion so urban planners can measure building height ratios, solar shadow corridors, and transit load cleanly across every city block.
+- Guided Experiments:
+  - **Solar Shadow Study (17:30)** (Daylight): Low late-afternoon sun casts crisp diagonal shadows across plazas—showing how tall towers impact street-level sunlight.
+  - **Nocturnal Transit Load** (22:00 Peak): Night lighting highlights illuminated residential occupancy and high-volume arterial transit corridors.
+  - **Low-Rise Garden District** (Park Zoning): Lower skyline heights with Park Builder selected let you click any block to insert urban heat-island cooling parks.
+
+### 16 — Reaction Diffusion
+- URL: https://ais-pre-ifp77hu2r7ua7oxboosayq-191352478492.asia-southeast1.run.app/?lab=reaction-diffusion
+- Institutional Benchmark: Santa Fe Institute & Turing Morphogenesis Lab
+- Core Equation: U + 2V → 3V · ∂v/∂t = Dᵥ∇²v + uv² − (F + k)v
+- Summary: Alan Turing proved that two simple chemicals diffusing at different speeds spontaneously break symmetry into living patterns—changing Feed (F) or Kill (k) by just 0.005 shifts the entire dish from dividing cells to coral reefs.
+- Guided Experiments:
+  - **Self-Replicating Mitosis** (F=0.0367 k=0.0649): Watch individual circular chemical cells stretch, pinch at the waist, and divide into daughter cells until the dish fills.
+  - **Marine Brain Coral Maze** (F=0.0545 k=0.0620): Branching ridges grow outward until neighboring walls sense depletion of nutrient U and lock into uniform labyrinth spacing.
+  - **Leopard Spot Crystallization** (F=0.0290 k=0.0570): Slightly lower feed rate starves ridges into discrete hexagonal spot arrays closely matching mammal coat pigmentation.
+
+### 17 — Water Ripples
+- URL: https://ais-pre-ifp77hu2r7ua7oxboosayq-191352478492.asia-southeast1.run.app/?lab=water-ripples
+- Institutional Benchmark: MIT Hydrodynamics & LIGO Wave Optics Lab
+- Core Equation: H₂O(l) · ∂²h/∂t² = c²∇²h − γ(∂h/∂t)
+- Summary: Water waves obey the exact same superposition math as laser light and gravitational waves: where two crests meet they double in height, and where a crest meets a trough they cancel into calm nodal lines.
+- Guided Experiments:
+  - **Young’s Double-Slit Fringes** (Interference): Plane waves passing through two narrow apertures diffract into radiating bands of constructive bright ridges and calm destructive nodes.
+  - **Dual Coherent Emitters** (Hyperbolic Nodes): Two synchronized point sources carve stationary hyperbolic nodal lines across the basin—just like phased-array radio antennas.
+  - **Sunlit Caustic Focusing** (High Refraction): Click the pond to launch crisp capillary rings whose curved surfaces focus light into bright caustic filaments on the riverbed.
+
+### 18 — Slime Mold
+- URL: https://ais-pre-ifp77hu2r7ua7oxboosayq-191352478492.asia-southeast1.run.app/?lab=slime-mold
+- Institutional Benchmark: Hokkaido Univ. Nakagaki Physarum Lab
+- Core Equation: cAMP / ATP + Actin–Myosin → Shuttle Streaming Transport
+- Summary: Without a single neuron, Physarum solves real civil-engineering problems: agents wander outward sniffing chemical trails, reinforce highways between food hubs, and let dead-end paths evaporate away.
+- Guided Experiments:
+  - **Tokyo Rail Replication (2010)** (Ig Nobel Study): Reproduces Prof. Nakagaki’s famous Science paper: oat nodes laid out like greater Tokyo spontaneously converge onto fault-tolerant rail loops.
+  - **UV Photophobic Avoidance** (Repellent Tool): Physarum is photophobic: paint UV barriers across an active vein and watch the organism reroute a new optimal bypass around the light.
+  - **High-Efficiency Vein Pruning** (Fast Decay): Faster pheromone evaporation kills off redundant side branches, leaving only razor-sharp minimum-cost Steiner transport trunks.
+
+### 19 — Starfield Warp
+- URL: https://ais-pre-ifp77hu2r7ua7oxboosayq-191352478492.asia-southeast1.run.app/?lab=starfield-warp
+- Institutional Benchmark: NASA JPL Eyes & ESA Gaia Astrophysics Lab
+- Core Equation: cos θ′ = (cos θ + β) / (1 + β cos θ) · β = v/c
+- Summary: At near-light speed, space doesn’t just zoom past—Einstein’s relativistic aberration pulls stars forward into a glowing blue-shifted cone ahead of your ship while onboard clocks tick slower by the Lorentz factor γ.
+- Guided Experiments:
+  - **Schwarzschild Black Hole Lens** (Gravity Lens): Steer your pointer across the event horizon: spacetime curvature bends background starlight into a luminous circular Einstein ring.
+  - **0.94c Relativistic Headlight** (γ ≈ 2.9×): At 94% the speed of light, relativistic aberration bunches stars toward the forward heading and shifts light sharply into violet-blue.
+  - **JWST Carina Nebula Survey** (ESA / NASA): Slow sub-relativistic cruise lets you inspect volumetric star-forming dust clouds and parallax depth across 900 stars.
+
+### 20 — Infinite Tunnel
+- URL: https://ais-pre-ifp77hu2r7ua7oxboosayq-191352478492.asia-southeast1.run.app/?lab=infinite-tunnel
+- Institutional Benchmark: Caltech & CERN Relativistic Manifold Lab
+- Core Equation: (u, v) = (atan2(y, x) / 2π, k / √(x² + y²))
+- Summary: Inverse-depth mapping turns radial distance from the screen center into infinite forward depth—allowing you to steer curvature smoothly like light rays grazing a spacetime wormhole throat.
+- Guided Experiments:
+  - **Morris-Thorne Wormhole Throat** (Spacetime): Gentle spiral twist mimics Kerr frame-dragging as you click to send a luminous photon resonance wave down the throat.
+  - **LHC Cryogenic Beamline** (Octagon · 3.0×): Zero curvature aligns the octagonal accelerator rings into a high-speed relativistic beamline with crisp standing pulses.
+  - **Reverse-Time Geodesic Drift** (v < 0): Negative velocity reverses axial flow so resonance rings emerge outward from the vanishing point toward the observer.
+
+## Frequently Asked Questions (AEO Reference)
+
+### What is REALMS and how many interactive laboratories does it include?
+REALMS is a browser-based interactive science and generative art workbench featuring 20 real-time 2D Canvas and Three.js laboratories. Modules span fluid chemistry (218 reactive compounds), geomagnetic auroras, articulated fish flocking, Gray-Scott reaction-diffusion PDEs, double-slit water waves, Physarum slime mold networks, 3D paper folding, and relativistic starfield optics.
+
+### How does the Ink Chemistry Laboratory simulate reactions across 218 compounds?
+Module 01 (Ink) couples multi-species fluid advection and density buoyancy with a 218-compound chemical catalog. When you pour two reactive reagents together—such as acids, bases, oxidizers, or alkali metals—the engine computes real-time exothermic temperature spikes, precipitation, gas bubbles, and reaction equations, backed by the slide-out Chemical Index.
+
+### Which REALMS laboratories let you upload and transform your own images?
+Four modules accept custom image uploads directly in your browser: Wireframe (04) isolates subjects from white backgrounds into 3D elevation meshes, Stained Glass (05) converts photos into shatterable leaded glass facets, Voronoi (10) turns images into animated cellular mosaics, and Kaleidoscope (11) folds textures through multi-mirror dihedral prisms.
+
+### How does the 3D Origami module teach paper folding?
+Module 09 (Origami) acts as an interactive 3D instructor with step-by-step folding lessons including Crane, Kabuto Helmet, Lotus, and Kusudama. It supports 1 to 5 interlocking paper sheets, animated mountain and valley crease lines, real-time orbit inspection, and 25+ paper, fold-angle, lighting, and texture controls.
+
+### What are the live instruments and guided experiments below each simulation?
+Every one of the 20 labs includes a Deep Research Bench modeled after NASA JPL, NOAA SWPC, MIT, and PhET interactive workbenches. Each bench displays 4 quantitative instruments calculated live from your current parameters (such as Kp storm scale, Reynolds number, or Lorentz gamma) plus 3 one-click guided experiments—60 curated presets in total.
+
+### Can you preview how each simulation behaves before opening the full workbench?
+Yes. In the Interactive Dimension Catalog, hovering any of the 20 cards plays a 9-second choreographed behavior demo reel showing baseline motion, pointer interaction, and peak impulse. Clicking any card canvas switches immediately into live hands-on mode, or you can open the full Behavior Video Player and step-by-step User Guide modal.
+
+### Does REALMS run locally in the browser and support saving snapshots or video clips?
+All 20 physics, PDE, and WebGL engines run 100% locally in your browser with no account required and zero uploaded images sent to external servers. You can export high-resolution PNG snapshots from the Experimental Lab and record WebM behavior demo clips directly from the Behavior Video Player.
+
+### How do direct links and keyboard navigation work across the 20 simulations?
+Every laboratory supports direct shareable URLs via the ?lab= query parameter (for example, ?lab=aurora or ?lab=reaction-diffusion). All tabs, sliders, tooltips, modals, and fullscreen controls are keyboard accessible with visible focus indicators and automatic prefers-reduced-motion support.
