@@ -125,7 +125,7 @@ export const ExitFooter: React.FC<ExitFooterProps> = ({
                 </button>
               </div>
               <p className="text-xs text-slate-500">
-                All 20 modules run locally in your browser · UPI support: <span className="font-mono font-medium text-slate-700">7676644158</span>
+                All 20 modules run locally in your browser · Support via the in-app UPI QR dialog
               </p>
             </div>
           </div>
