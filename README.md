@@ -23,8 +23,24 @@ Built with React 19, TypeScript, Tailwind CSS v4, HTML5 2D Canvas, and Three.js 
 
 ---
 
+## Live Demo
+
+<!-- Update these URLs whenever you change your GitHub Pages repository name or attach a custom domain -->
+
+> **Live Website (GitHub Pages):** **[https://rexroshan002.github.io/realms/](https://rexroshan002.github.io/realms/)**
+
+| Destination | Direct Link |
+| :--- | :--- |
+| **Main Application** | [https://rexroshan002.github.io/realms/](https://rexroshan002.github.io/realms/) |
+| **Experimental Lab Workbench** | [https://rexroshan002.github.io/realms/#experiments](https://rexroshan002.github.io/realms/#experiments) |
+| **Interactive Card Previews & Guides** | [https://rexroshan002.github.io/realms/#dimensions](https://rexroshan002.github.io/realms/#dimensions) |
+| **Sponsor via UPI (QR & App Dialog)** | [https://rexroshan002.github.io/realms/?sponsor=upi](https://rexroshan002.github.io/realms/?sponsor=upi) |
+
+---
+
 ## Table of Contents
 
+- [Live Demo](#live-demo)
 - [Overview](#overview)
 - [How to Use Live Previews & Interactive Cards](#how-to-use-live-previews--interactive-cards)
 - [Using the Experimental Lab Workbench](#using-the-experimental-lab-workbench)
