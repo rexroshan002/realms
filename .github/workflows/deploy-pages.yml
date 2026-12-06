@@ -40,14 +40,22 @@ jobs:
 
       - name: Build production bundle with GitHub Pages base path
         env:
-          VITE_BASE_PATH: ${{ github.event.repository.name == format('{0}.github.io', github.repository_owner) && '/' || format('/{0}/', github.event.repository.name) }}
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
           PAGES_BASE_URL: ${{ steps.pages.outputs.base_url }}
         run: |
+          RAW_BASE="${PAGES_BASE_PATH:-}"
+          if [ -z "$RAW_BASE" ] || [ "$RAW_BASE" = "/" ]; then
+            export VITE_BASE_PATH="/"
+          else
+            CLEAN_BASE="/${RAW_BASE#/}"
+            export VITE_BASE_PATH="${CLEAN_BASE%/}/"
+          fi
+          echo "Building with VITE_BASE_PATH=$VITE_BASE_PATH"
           npm run build
           if [ -n "$PAGES_BASE_URL" ]; then
-            npx --yes tsx -e '
+            ./node_modules/.bin/tsx -e '
               import fs from "node:fs";
-              import { buildSitemapXml, buildLlmsTxt, buildLlmsFullTxt } from "./src/seo/seoData.ts";
+              import { SITE_SEO_META, buildSitemapXml, buildLlmsTxt, buildLlmsFullTxt } from "./src/seo/seoData.ts";
               const origin = process.env.PAGES_BASE_URL.replace(/\/+$/, "");
               fs.writeFileSync("dist/sitemap.xml", buildSitemapXml(origin), "utf8");
               fs.writeFileSync("dist/llms.txt", buildLlmsTxt(origin), "utf8");
@@ -56,6 +64,13 @@ jobs:
                 .replace(/https:\/\/[^\s]+\/sitemap\.xml/g, `${origin}/sitemap.xml`)
                 .replace(/https:\/\/[^\s]+\/llms\.txt/g, `${origin}/llms.txt`);
               fs.writeFileSync("dist/robots.txt", robots, "utf8");
+              for (const htmlFile of ["dist/index.html", "dist/404.html"]) {
+                if (fs.existsSync(htmlFile)) {
+                  const html = fs.readFileSync(htmlFile, "utf8")
+                    .replaceAll(SITE_SEO_META.canonicalBase, origin);
+                  fs.writeFileSync(htmlFile, html, "utf8");
+                }
+              }
             '
           fi
 
