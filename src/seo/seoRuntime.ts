@@ -1,4 +1,5 @@
 import type { ChapterStyleId } from '../data/chapters';
+import { withBasePath } from '../utils/assetPath';
 import {
   SITE_SEO_META,
   buildStructuredDataGraph,
@@ -54,7 +55,8 @@ export function syncRuntimeSeo(activeLab: ChapterStyleId, updateUrlQuery: boolea
     : `${origin}${pathname}`;
 
   const pageTitle = hasLabParam ? getLabTitleForStyle(activeLab) : SITE_SEO_META.title;
-  const ogImageUrl = `${origin}${SITE_SEO_META.ogImagePath}`;
+  const baseHref = `${origin}${withBasePath('')}`.replace(/\/+$/, '');
+  const ogImageUrl = `${origin}${withBasePath(SITE_SEO_META.ogImagePath)}`;
 
   document.title = pageTitle;
   upsertCanonical(canonicalUrl);
@@ -64,9 +66,9 @@ export function syncRuntimeSeo(activeLab: ChapterStyleId, updateUrlQuery: boolea
   upsertMeta('name', 'twitter:title', pageTitle);
   upsertMeta('name', 'twitter:image', ogImageUrl);
 
-  // Keep runtime JSON-LD script synchronized with active origin
+  // Keep runtime JSON-LD script synchronized with active origin + subpath
   const ldScript = document.getElementById('realms-jsonld-graph');
   if (ldScript) {
-    ldScript.textContent = JSON.stringify(buildStructuredDataGraph(origin));
+    ldScript.textContent = JSON.stringify(buildStructuredDataGraph(baseHref));
   }
 }

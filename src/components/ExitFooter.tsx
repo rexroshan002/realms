@@ -1,10 +1,12 @@
 import React from 'react';
-import { ArrowRight, ArrowUp } from 'lucide-react';
+import { ArrowRight, ArrowUp, Heart } from 'lucide-react';
+import { withBasePath } from '../utils/assetPath';
 import { AeoFaqSection } from './AeoFaqSection';
 
 interface ExitFooterProps {
   onReturnToSurface: () => void;
   onNavigateTarget: (selector: string) => void;
+  onOpenSponsor: () => void;
   reducedMotion: boolean;
 }
 
@@ -34,6 +36,7 @@ const ARCHITECTURE_PILLARS = [
 export const ExitFooter: React.FC<ExitFooterProps> = ({
   onReturnToSurface,
   onNavigateTarget,
+  onOpenSponsor,
 }) => {
   return (
     <>
@@ -102,16 +105,27 @@ export const ExitFooter: React.FC<ExitFooterProps> = ({
             </div>
 
             <div className="flex flex-col items-start gap-4 lg:col-span-5 lg:items-end">
-              <button
-                type="button"
-                onClick={() => onNavigateTarget('#experiments')}
-                className="cf-btn-primary group inline-flex items-center gap-2 rounded-lg px-6 py-3 text-[15px] font-semibold whitespace-nowrap shrink-0"
-              >
-                <span>Start Experimenting</span>
-                <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-1" />
-              </button>
+              <div className="flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  data-testid="about-sponsor-btn"
+                  onClick={onOpenSponsor}
+                  className="cf-btn-secondary cf-tap inline-flex items-center gap-2 rounded-lg px-5 py-3 text-[15px] font-semibold whitespace-nowrap shrink-0"
+                >
+                  <Heart className="h-4 w-4 text-[#d45d07]" />
+                  <span>Sponsor via UPI</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onNavigateTarget('#experiments')}
+                  className="cf-btn-primary group inline-flex items-center gap-2 rounded-lg px-6 py-3 text-[15px] font-semibold whitespace-nowrap shrink-0"
+                >
+                  <span>Start Experimenting</span>
+                  <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-1" />
+                </button>
+              </div>
               <p className="text-xs text-slate-500">
-                All 20 modules run locally in your browser with instant reset and PNG export.
+                All 20 modules run locally in your browser · UPI support: <span className="font-mono font-medium text-slate-700">7676644158</span>
               </p>
             </div>
           </div>
@@ -175,6 +189,15 @@ export const ExitFooter: React.FC<ExitFooterProps> = ({
               >
                 About
               </button>
+              <button
+                type="button"
+                data-testid="footer-sponsor-btn"
+                onClick={onOpenSponsor}
+                className="inline-flex items-center gap-1 font-semibold text-[#d45d07] transition-colors duration-150 hover:text-[#0b1220]"
+              >
+                <Heart className="h-3.5 w-3.5" />
+                <span>Sponsor</span>
+              </button>
             </nav>
 
             <button
@@ -193,19 +216,19 @@ export const ExitFooter: React.FC<ExitFooterProps> = ({
               <span className="tabular-nums">20 Interactive Modules · 2D Canvas &amp; Three.js</span>
               <span aria-hidden="true" className="text-slate-300">|</span>
               <a
-                href="/sitemap.xml"
+                href={withBasePath('sitemap.xml')}
                 className="underline-offset-2 transition-colors hover:text-[#0b1220] hover:underline"
               >
                 Sitemap
               </a>
               <a
-                href="/llms.txt"
+                href={withBasePath('llms.txt')}
                 className="underline-offset-2 transition-colors hover:text-[#0b1220] hover:underline"
               >
                 LLMs.txt
               </a>
               <a
-                href="/robots.txt"
+                href={withBasePath('robots.txt')}
                 className="underline-offset-2 transition-colors hover:text-[#0b1220] hover:underline"
               >
                 Robots.txt

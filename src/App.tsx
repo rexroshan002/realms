@@ -5,7 +5,9 @@ import { HeroSection } from './components/HeroSection';
 import { ExperimentalLab } from './components/ExperimentalLab';
 import { DimensionsDirectory } from './components/DimensionsDirectory';
 import { ExitFooter } from './components/ExitFooter';
+import { SponsorModal } from './components/SponsorModal';
 import { readInitialLabFromUrl, syncRuntimeSeo } from './seo/seoRuntime';
+import { hasSponsorUrlTrigger } from './utils/upiSponsor';
 
 const HEADER_OFFSET_PX = 72;
 
@@ -17,6 +19,7 @@ export default function App() {
     () => initialDeepLinkRef.current ?? 'reaction-diffusion',
   );
   const [labFullscreen, setLabFullscreen] = useState(false);
+  const [sponsorOpen, setSponsorOpen] = useState<boolean>(() => hasSponsorUrlTrigger());
   const [reducedMotion, setReducedMotion] = useState(() =>
     typeof window !== 'undefined'
       ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -112,6 +115,7 @@ export default function App() {
           activeSection={activeSection}
           onNavigateTarget={scrollToTarget}
           onLaunchLab={handleLaunchLab}
+          onOpenSponsor={() => setSponsorOpen(true)}
         />
       )}
 
@@ -139,14 +143,18 @@ export default function App() {
         />
       </main>
 
-      {/* Platform Architecture, About & Quiet Footer */}
+      {/* Platform Architecture, AEO FAQ, About & Quiet Footer */}
       {!labFullscreen && (
         <ExitFooter
           onReturnToSurface={() => scrollToTarget('#top')}
           onNavigateTarget={scrollToTarget}
+          onOpenSponsor={() => setSponsorOpen(true)}
           reducedMotion={reducedMotion}
         />
       )}
+
+      {/* UPI Sponsor Modal (7676644158) */}
+      <SponsorModal isOpen={sponsorOpen} onClose={() => setSponsorOpen(false)} />
     </div>
   );
 }

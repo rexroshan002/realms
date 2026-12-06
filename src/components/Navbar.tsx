@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight, Menu, Search, X } from 'lucide-react';
+import { ArrowRight, Heart, Menu, Search, X } from 'lucide-react';
 import { CHAPTERS, type ChapterStyleId } from '../data/chapters';
 import { clampUnit } from '../utils/descent';
 
@@ -7,12 +7,14 @@ interface NavbarProps {
   activeSection: string;
   onNavigateTarget: (selector: string) => void;
   onLaunchLab: (styleId: ChapterStyleId) => void;
+  onOpenSponsor: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
   activeSection,
   onNavigateTarget,
   onLaunchLab,
+  onOpenSponsor,
 }) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -166,8 +168,18 @@ export const Navbar: React.FC<NavbarProps> = ({
             </a>
           </nav>
 
-          {/* Zone 3: Single Primary Action + Mobile Drawer Toggle */}
-          <div className="flex items-center gap-3 shrink-0">
+          {/* Zone 3: Sponsor + Primary Action + Mobile Drawer Toggle */}
+          <div className="flex items-center gap-2.5 shrink-0">
+            <button
+              type="button"
+              data-testid="navbar-sponsor-btn"
+              onClick={onOpenSponsor}
+              className="cf-btn-secondary cf-tap hidden items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-semibold whitespace-nowrap shrink-0 md:inline-flex"
+            >
+              <Heart className="h-3.5 w-3.5 text-[#d45d07]" />
+              <span>Sponsor</span>
+            </button>
+
             <button
               type="button"
               onClick={() => onNavigateTarget('#experiments')}
@@ -243,6 +255,17 @@ export const Navbar: React.FC<NavbarProps> = ({
                   {item.label}
                 </a>
               ))}
+              <button
+                type="button"
+                onClick={() => {
+                  setMenuOpen(false);
+                  onOpenSponsor();
+                }}
+                className="cf-btn-primary inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-semibold"
+              >
+                <Heart className="h-3.5 w-3.5" />
+                <span>Sponsor via UPI</span>
+              </button>
             </div>
 
             {/* Instant Search */}

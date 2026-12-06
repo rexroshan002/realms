@@ -1,3 +1,5 @@
+import { withBasePath } from '../../utils/assetPath';
+
 export type WireframeMode = 'heightfield' | 'triangulated' | 'contours';
 export type WireframeSpecimenId =
   | 'torus-knot'
@@ -50,12 +52,12 @@ export const WIREFRAME_SPECIMENS: readonly {
   {
     id: 'origami-asset',
     name: 'Origami Study',
-    assetUrl: '/src/assets/images/chapter_09_origami_1796466861095.jpg',
+    assetUrl: withBasePath('src/assets/images/chapter_09_origami_1796466861095.jpg'),
   },
   {
     id: 'chrome-asset',
     name: 'Chrome Sphere',
-    assetUrl: '/src/assets/images/chapter_03_chrome_1796466859690.jpg',
+    assetUrl: withBasePath('src/assets/images/chapter_03_chrome_1796466859690.jpg'),
   },
 ] as const;
 

@@ -1,3 +1,5 @@
+import { withBasePath } from '../../utils/assetPath';
+
 export type GlassBreakMode =
   | 'spiderweb'
   | 'impact-crater'
@@ -21,12 +23,12 @@ export const GLASS_TEMPLATES: readonly {
   {
     id: 'stained-asset',
     name: 'Gothic Prism',
-    assetUrl: '/src/assets/images/chapter_05_stained_glass_1796466859783.jpg',
+    assetUrl: withBasePath('src/assets/images/chapter_05_stained_glass_1796466859783.jpg'),
   },
   {
     id: 'origami-asset',
     name: 'Paper & Light',
-    assetUrl: '/src/assets/images/chapter_09_origami_1796466861095.jpg',
+    assetUrl: withBasePath('src/assets/images/chapter_09_origami_1796466861095.jpg'),
   },
 ] as const;
 

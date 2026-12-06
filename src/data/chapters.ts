@@ -1,3 +1,5 @@
+import { withBasePath } from '../utils/assetPath';
+
 export type ChapterStyleId =
   | 'ink'
   | 'matrix-rain'
@@ -41,7 +43,7 @@ export interface ChapterData {
   imageAlt: string;
 }
 
-export const HERO_IMAGE_SRC = '/src/assets/images/hero_cavern_descent_1796466860523.jpg';
+export const HERO_IMAGE_SRC = withBasePath('src/assets/images/hero_cavern_descent_1796466860523.jpg');
 
 export const MARQUEE_TRANSITIONS: Record<number, { primary: string; secondary: string }> = {
   5: {
@@ -73,7 +75,7 @@ export const CHAPTERS: readonly ChapterData[] = [
     algorithm: 'NAVIER-STOKES ADVECTION',
     accent: 'amber',
     aspect: 'editorial',
-    imageSrc: '/src/assets/images/chapter_01_ink_1796466860978.jpg',
+    imageSrc: withBasePath('src/assets/images/chapter_01_ink_1796466860978.jpg'),
     imageAlt: 'High-contrast organic black ink and gold-amber pigment diffusing in dark water',
   },
   {
@@ -106,7 +108,7 @@ export const CHAPTERS: readonly ChapterData[] = [
     algorithm: 'SPECULAR METABALL FIELD',
     accent: 'amber',
     aspect: 'portrait',
-    imageSrc: '/src/assets/images/chapter_03_chrome_1796466859690.jpg',
+    imageSrc: withBasePath('src/assets/images/chapter_03_chrome_1796466859690.jpg'),
     imageAlt: 'Sculptural liquid chrome monolith reflecting torch amber and electric teal light',
   },
   {
@@ -139,7 +141,7 @@ export const CHAPTERS: readonly ChapterData[] = [
     algorithm: 'REFRACTIVE TESSELLATION',
     accent: 'violet',
     aspect: 'wide',
-    imageSrc: '/src/assets/images/chapter_05_stained_glass_1796466859783.jpg',
+    imageSrc: withBasePath('src/assets/images/chapter_05_stained_glass_1796466859783.jpg'),
     imageAlt: 'Brutalist dark basalt stained glass monolith radiating amber, teal, and violet shards',
   },
   {
@@ -204,7 +206,7 @@ export const CHAPTERS: readonly ChapterData[] = [
     algorithm: 'MIURA-ORI CREASE MESH',
     accent: 'amber',
     aspect: 'editorial',
-    imageSrc: '/src/assets/images/chapter_09_origami_1796466861095.jpg',
+    imageSrc: withBasePath('src/assets/images/chapter_09_origami_1796466861095.jpg'),
     imageAlt: 'Folded dark matte charcoal and burnished bronze paper origami sculpture in raking light',
   },
   {
@@ -285,7 +287,7 @@ export const CHAPTERS: readonly ChapterData[] = [
     algorithm: 'CURL-NOISE TURBULENCE',
     accent: 'amber',
     aspect: 'portrait',
-    imageSrc: '/src/assets/images/chapter_14_smoke_1796466861772.jpg',
+    imageSrc: withBasePath('src/assets/images/chapter_14_smoke_1796466861772.jpg'),
     imageAlt: 'Volumetric silver-white and torch-amber smoke plumes curling in pitch-black space',
   },
   {
